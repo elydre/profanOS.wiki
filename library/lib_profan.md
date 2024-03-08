@@ -3,7 +3,7 @@ Profan is a library with small practical additions to the
 standard C library and other internal functions. It can be
 used to write userland programs.
 
-#### Index
+### Index
 - [userspace_reporter](#userspace_reporter)
 - [assemble_path](#assemble_path)
 - [profan_print_stacktrace](#profan_print_stacktrace)
