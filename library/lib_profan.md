@@ -190,15 +190,56 @@ int profan_open (
 - *Returns*: The file descriptor.
 
 ## run_ifexist
+Run a program if it exists. The program will be run in a new
+process. If pid_ptr is not NULL, it will be set to the pid of
+the new process. Returns -1 on failure and the exit code of the
+process on success (0 if the process was not finished).
 ```c
+typedef struct {
+    char *path;
+    sid_t sid;
+
+    int argc;
+    char **argv;
+
+    uint32_t vcunt;
+
+    uint8_t sleep_mode;
+} runtime_args_t;
+
 int run_ifexist_full (
     runtime_args_t args,
     int *pid_ptr
 );
 ```
 
+- `args`: The arguments to run the program with.
+  - `path`: The path to the program.
+  - `sid`: The sector id of the program.
+  - `argc`: The number of arguments.
+  - `argv`: The list of arguments.
+  - `vcunt`: The virtual memory count.
+  - `sleep_mode`: The sleep mode.
+- `pid_ptr`: A pointer to the pid of the new process.
+- *Returns*: The exit code of the process on success, -1 on failure.
+
+If sid is NULL, the program will be loaded from the path, else
+the path will be only used for the name of the process. If no
+name is given, the name of the process will be "unknown file".
+
+If vcunt is 0, the program will be loaded with the default virtual
+memory count.
+
+Sleep mode is a flag interpreted like this:
+- `0`: The process will be run in the background.
+- `1`: The parent process will wait for the child process to finish.
+- `2`: The child process will not be started.
+
 ```c
 #define run_ifexist(path, argc, argv) \
         run_ifexist_full((runtime_args_t){path, (sid_t){0, 0}, \
         argc, argv, 0, 1}, NULL)
 ```
+
+This macro can be used instead of the full function to run a
+program with the default virtual memory count and wait for it.
