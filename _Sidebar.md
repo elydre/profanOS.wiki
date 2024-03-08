@@ -1,4 +1,5 @@
-* [[profanOS Wiki|Home]]
+[[profanOS Wiki|Home]]
+
 * Setup Instructions
   * *Compiling profanOS*
   * *Running profanOS*
