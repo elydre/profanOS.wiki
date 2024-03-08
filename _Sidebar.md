@@ -6,7 +6,7 @@
   * *Real Hardware*
 
 * User Guide
-  * [[Olivine|userspace/olivine.md)]]
+  * [[Olivine|userspace/olivine.md]]
 
 * Library Documentation
   * [[filesys|library/filesys.md]]
