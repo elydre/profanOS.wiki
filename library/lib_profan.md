@@ -57,7 +57,7 @@ char *open_input(
 );
 ```
 
-### open_input_keyboard
+#### open_input_keyboard
 ```c
 char *open_input_keyboard (
     int *size,
@@ -65,7 +65,7 @@ char *open_input_keyboard (
 );
 ```
 
-### open_input_serial
+#### open_input_serial
 ```c
 char *open_input_serial (
     int *size,
