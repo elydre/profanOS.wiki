@@ -1,12 +1,12 @@
-* [profanOS Wiki](Home.md)
+* [[profanOS Wiki|Home]]
 * Setup Instructions
  * *Compiling profanOS*
  * *Running profanOS*
  * *Real Hardware*
 
 * User Guide
- * [Olivine](userspace/olivine.md)
+ * [[Olivine|userspace/olivine.md)]]
 
 * Library Documentation
- * [filesys](library/filesys.md)
- * [profan lib](library/profan.md)
+ * [[filesys|library/filesys.md]]
+ * [[profan lib|library/profan.md]]
