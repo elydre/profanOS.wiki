@@ -1,4 +1,22 @@
 # profan Library
+Profan is a library with small practical additions to the
+standard C library and other internal functions. It can be
+used to write userland programs.
+
+#### Index
+- [userspace_reporter](#userspace_reporter)
+- [assemble_path](#assemble_path)
+- [profan_print_stacktrace](#profan_print_stacktrace)
+- [profan_print_memory](#profan_print_memory)
+- [profan_kb_load_map](#profan_kb_load_map)
+- [profan_kb_get_char](#profan_kb_get_char)
+- [profan_wait_pid](#profan_wait_pid)
+- [open_input](#open_input)
+- [open_input_keyboard](#open_input_keyboard)
+  - [open_input_serial](#open_input_serial)
+  - [serial_debug](#serial_debug)
+- [profan_open](#profan_open)
+- [run_ifexist](#run_ifexist)
 
 ## userspace_reporter
 Report a message to the user. This function is used by the
