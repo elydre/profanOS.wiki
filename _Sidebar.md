@@ -9,5 +9,5 @@
   * [[Olivine|userspace/olivine.md]]
 
 * Library Documentation
-  * [[filesys|library/filesys.md]]
-  * [[profan lib|library/profan.md]]
+  * [[Filesys|library/filesys.md]]
+  * [[Profan|library/profan.md]]
