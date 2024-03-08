@@ -6,8 +6,8 @@
   * *Real Hardware*
 
 * User Guide
-  * [[Olivine|userspace/olivine.md]]
+  * [[Olivine|olivine.md]]
 
 * Library Documentation
-  * [[Filesys|library/filesys.md]]
-  * [[Profan|library/profan.md]]
+  * [[Filesys|lib_filesys.md]]
+  * [[Profan|lib_profan.md]]

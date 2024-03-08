@@ -13,9 +13,9 @@ Wiki writing is underway! There is a good overview of the features in the [READM
 
 ## User Guide
 
-- [Olivine](userspace/olivine.md)
+- [Olivine](olivine)
 
 ## Library Documentation
 
-- [filesys](library/filesys.md)
-- [profan lib](library/profan.md)
+- [filesys](lib_filesys)
+- [profan lib](lib_profan)
