@@ -81,6 +81,9 @@ Variables are set using the `set` internal function which takes two arguments,
 the first one being the name of the variable (without the `!` prefix) and the
 second one being the value of the variable.
 
+Variable names (fonctions and pseudos too) can contain letters, numbers and
+underscores but must not start with a number.
+
 ```
 set var 42
 ```
@@ -404,13 +407,12 @@ internal_function_t internal_functions[] = {
 | -------- | -------------- | ------------------------------------------- |
 | `cd`     | `dir`          | Changes the current directory               |
 | `debug`  | `[arg]`        | Prints all variables, pseudos and functions |
-| `del`    | `name`         | Deletes the variable `name`                 |
-| `delfunc`| `name`         | Deletes the function `name`                 |
+| `del`    | `name [arg]`   | Deletes variables, pseudos or functions     |
 | `eval`   | `...`          | Evaluates an expression                     |
 | `exec`   | `file`         | Executes the file as Olivine code           |
 | `exit`   | `[code]`       | Exits the program with the code             |
 | `export` | `name var`     | Sets the env variable `name` to `var`       |
-| `find`   |`[-f|-d] [dir]` | Returns the content of a directory          |
+| `find`   |`[args]`        | Returns the content of a directory          |
 | `fsize`  | `file`         | Returns the size or `null` if not found     |
 | `global` | `name var`     | Sets the variable `name` to `var` globally  |
 | `go`     |`binfile [args]`| Executes the binary file                    |
