@@ -85,7 +85,8 @@ int profan_kb_load_map (
 
 ## profan_kb_get_char
 Get the character corresponding to a scancode and shift state from
-the current loaded keymap.
+the current loaded keymap. If the scancode is not found, it will
+return 0.
 
 ```c
 char profan_kb_get_char (
@@ -222,6 +223,10 @@ int run_ifexist_full (
   - `sleep_mode`: The sleep mode.
 - `pid_ptr`: A pointer to the pid of the new process.
 - *Returns*: The exit code of the process on success, -1 on failure.
+
+> [!NOTE]  
+> `argv` must start with the name of the program but must not
+> necessarily end with a NULL pointer.
 
 If sid is NULL, the program will be loaded from the path, else
 the path will be only used for the name of the process. If no
