@@ -82,7 +82,7 @@ the first one being the name of the variable (without the `!` prefix) and the
 second one being the value of the variable.
 
 Variable names (fonctions and pseudos too) can contain letters, numbers and
-underscores but must not start with a number.
+underscores.
 
 ```
 set var 42
@@ -354,11 +354,11 @@ echo !(func2)
 The `global` keyword can be used to declare a variable as global.
 
 ```
-FUNC func
+FUNC func3
     global var 42
 END
 
-func
+func3
 
 // Will print 42
 echo !var
