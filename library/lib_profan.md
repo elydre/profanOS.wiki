@@ -198,12 +198,10 @@ process on success (0 if the process was not finished).
 ```c
 typedef struct {
     char *path;
-    sid_t sid;
 
     int argc;
     char **argv;
-
-    uint32_t vcunt;
+    char **envp;
 
     uint8_t sleep_mode;
 } runtime_args_t;
@@ -216,35 +214,39 @@ int run_ifexist_full (
 
 - `args`: The arguments to run the program with.
   - `path`: The path to the program.
-  - `sid`: The sector id of the program.
   - `argc`: The number of arguments.
   - `argv`: The list of arguments.
-  - `vcunt`: The virtual memory count.
+  - `envp`: The list of environment variables.
   - `sleep_mode`: The sleep mode.
 - `pid_ptr`: A pointer to the pid of the new process.
 - *Returns*: The exit code of the process on success, -1 on failure.
 
 > [!NOTE]  
 > `argv` must start with the name of the program but must not
-> necessarily end with a NULL pointer.
-
-If sid is NULL, the program will be loaded from the path, else
-the path will be only used for the name of the process. If no
-name is given, the name of the process will be "unknown file".
-
-If vcunt is 0, the program will be loaded with the default virtual
-memory count.
+> necessarily end with a NULL pointer but `envp` must end with
+> a NULL pointer!
 
 Sleep mode is a flag interpreted like this:
 - `0`: The process will be run in the background.
 - `1`: The parent process will wait for the child process to finish.
 - `2`: The child process will not be started.
+- `3`: The program will be run in the current process (like exec).
+
+Supported magical numbers:
+| Number             | Name     | Description                 |
+| ------------------ | -------- | --------------------------- |
+| `0x7F 'E' 'L' 'F'` | ELF file | The program is an ELF file. |
+| `'#' '!' '/'`      | Shebang  | standard shebang            |
+| `0x55 0x89 0xE5`   | x86      | x86 machine code            |
+
+Elf files will be run with `deluge` dynamical linker.
+Machine should have a entry point at `0xB0000000`.
 
 ```c
 #define run_ifexist(path, argc, argv) \
-        run_ifexist_full((runtime_args_t){path, (sid_t){0, 0}, \
-        argc, argv, 0, 1}, NULL)
+        run_ifexist_full((runtime_args_t){path, \
+        argc, argv, get_environ_ptr(), 1}, NULL)
 ```
 
 This macro can be used instead of the full function to run a
-program with the default virtual memory count and wait for it.
+program in the background and wait for it to finish.
