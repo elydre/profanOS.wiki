@@ -3,10 +3,15 @@ Profan is a library with small practical additions to the
 standard C library and other internal functions. It can be
 used to write userland programs.
 
+### Related files
+
+- [mod/profan.c](https://github.com/elydre/profanOS/blob/main/zlibs/mod/profan.c)
+- [libc/extra.c](https://github.com/elydre/profanOS/blob/main/zlibs/libc/extra.c)
+- [profan.h](https://github.com/elydre/profanOS/blob/main/include/zlibs/profan.h)
+
 ### Index
 - [userspace_reporter](#userspace_reporter)
 - [assemble_path](#assemble_path)
-- [profan_print_stacktrace](#profan_print_stacktrace)
 - [profan_print_memory](#profan_print_memory)
 - [profan_kb_load_map](#profan_kb_load_map)
 - [profan_kb_get_char](#profan_kb_get_char)
@@ -16,6 +21,7 @@ used to write userland programs.
   - [open_input_serial](#open_input_serial)
   - [serial_debug](#serial_debug)
 - [profan_open](#profan_open)
+- [profan_cleanup](#profan_cleanup)
 - [run_ifexist](#run_ifexist)
 
 ## userspace_reporter
@@ -45,15 +51,6 @@ char *assemble_path (
 - `old`: The first part of the path.
 - `new`: The second part of the path.
 - *Returns*: The assembled path **(must be freed)**.
-
-## profan_print_stacktrace
-Print the current stack trace to stdout, starting from the
-current function and going up to the first one. Displays
-the total stack size at the end.
-
-```c
-void profan_print_stacktrace (void);
-```
 
 ## profan_print_memory
 Print the memory at the given address to stdout with the
@@ -189,6 +186,17 @@ int profan_open (
 - `flags`: The flags to open the file with.
 - `...`: The mode to open the file with (ingored).
 - *Returns*: The file descriptor.
+
+# profan_cleanup
+Clean all freeable memory **affter** the program has finished.
+Works only if the program has been loaded with `deluge`, for
+binary files use `c_mem_free_all()` instead.
+
+```c
+void profan_cleanup (
+    void
+);
+```
 
 ## run_ifexist
 Run a program if it exists. The program will be run in a new
