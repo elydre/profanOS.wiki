@@ -188,7 +188,6 @@ exec /path/to/file.olv arg1 arg2
 > the `.olv` extension and contains `//olivine:exec` at the beginning of the
 > first line.
 
-
 ### Features Priority
 
 olivine will always execute in the following order even if two elements
