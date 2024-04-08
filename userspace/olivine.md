@@ -158,22 +158,36 @@ ll user
 ls -l user
 ```
 
-### Binary Execution
+### File Execution
 
-The `go` internal function can be used to execute a binary file. The first
+The `.` internal function can be used to execute a binary file. The first
 argument is the path to the binary file and the following arguments are the
 arguments passed to the binary.
 
 If `BIN_AS_PSEUDO` is set to 1 and the binary exists in a directory listed
-in the `PATH` environment variable, the binary can be executed without `go`.
+in the `PATH` environment variable, the binary can be executed without `.`.
 
 ```
 // Using go
-go /bin/ls -l
+. /bin/ls -l
 
 // Without go
 ls -l
 ```
+
+The `exec` internal function can be used to execute an olivine file in the
+current instance of olivine. The file will be executed as if it was a
+[function](#Classic-Functions) and the arguments will be passed to the file.
+A variable named `filename` will be set to the name of the file.
+
+```
+exec /path/to/file.olv arg1 arg2
+```
+
+> **Note:** The `.` will have to same effect as `exec` if the file ends with
+> the `.olv` extension and contains `//olivine:exec` at the beginning of the
+> first line.
+
 
 ### Features Priority
 
