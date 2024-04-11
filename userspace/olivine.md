@@ -168,10 +168,10 @@ If `BIN_AS_PSEUDO` is set to 1 and the binary exists in a directory listed
 in the `PATH` environment variable, the binary can be executed without `.`.
 
 ```
-// Using go
+// Using dot
 . /bin/ls -l
 
-// Without go
+// Without dot
 ls -l
 ```
 
@@ -428,7 +428,7 @@ internal_function_t internal_functions[] = {
 | `find`   |`[args]`        | Returns the content of a directory          |
 | `fsize`  | `file`         | Returns the size or `null` if not found     |
 | `global` | `name var`     | Sets the variable `name` to `var` globally  |
-| `go`     |`binfile [args]`| Executes the binary file                    |
+| `.`      |`binfile [args]`| Executes the binary file                    |
 | `print`  | `...`          | Prints the arguments withouth separators    |
 | `pseudo` | `name val`     | Creates a pseudo                            |
 | `name`   | `path`         | Returns the name of a file / directory      |
@@ -447,7 +447,7 @@ internal_function_t internal_functions[] = {
 | profan  | `1` if build for profan, `0` otherwise |
 | path    | The current directory                  |
 | exit    | The exit code of the last command      |
-| spi     | The PID of the the last `go` command   |
+| spi     | The PID of the the last `.` command    |
 | prompt  | The prompt of the shell                |
 
 *Updated for olivine 0.11 rev 1*
