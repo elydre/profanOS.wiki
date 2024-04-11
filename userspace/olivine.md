@@ -450,4 +450,4 @@ internal_function_t internal_functions[] = {
 | spi     | The PID of the the last `.` command    |
 | prompt  | The prompt of the shell                |
 
-*Updated for olivine 0.11 rev 1*
+*Updated for olivine 0.11 rev 13*
