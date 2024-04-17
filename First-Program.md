@@ -1,5 +1,3 @@
-# My First Program
-
 We will see in different ways how to write and compile a small
 program that displays "Hi profanOS!" on the screen.
 
