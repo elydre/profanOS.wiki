@@ -7,12 +7,12 @@ For reasons of simplicity we will note `LINUX$` the host shell
 prompt which allows you to compile profanOS and `PROFAN>`
 the [Olivine](olivine) shell of profanOS.
 
-## Writing and compiling in Linux
+# Writing and compiling in Linux
 
 In this first approach we will use linux to write and compile
 the program and we will only execute it in profan.
 
-### Writing the program
+## Writing the program
 
 All file in directory `zapps/` are compiled when the disk image
 is created. So we will create a file `zapps/cmd/hi.c` and write
@@ -27,7 +27,7 @@ int main() {
 }
 ```
 
-### Compiling the program
+## Compiling the program
 
 ```bash
 # Just compile the disk image
@@ -37,7 +37,7 @@ LINUX$ make disk
 LINUX$ make run
 ```
 
-### Running the program
+## Running the program
 
 During disk creation, the program was compiled in `/bin/cmd` we
 can run it manually or just write its name (See [Olivine](Olivine)).
@@ -50,12 +50,12 @@ PROFAN> . /bin/cmd/hi.elf
 PROFAN> hi
 ```
 
-## Writing in Linux, Compiling in profanOS
+# Writing in Linux, Compiling in profanOS
 
 In this second approach we will use linux to write the program
 and we will compile it in profanOS using `tcc`.
 
-### Writing the program
+## Writing the program
 
 All file in directory `sys_dir/user/` are moved to the profanOS
 file system when the disk image is created. So we will create a
@@ -70,7 +70,7 @@ int main() {
 }
 ```
 
-### Download TinyCC
+## Download TinyCC
 
 Heavy profanOS programs are not directly in the main repo,
 but you can easily retrieve them.
@@ -84,14 +84,14 @@ LINUX$ make gaddons
 LINUX$ python3 tools/addons.py tcc
 ```
 
-### Start profanOS
+## Start profanOS
 
 ```bash
 # Build disk and start profanOS vm
 LINUX$ make disk run
 ```
 
-### Compiling the program in profanOS
+## Compiling the program in profanOS
 
 In profanOS, using tcc we can easily have an executable!
 
@@ -103,7 +103,7 @@ PROFAN> cd /user
 PROFAN> tcc hi.c -o hi.elf
 ```
 
-### Running the program
+## Running the program
 
 Using the `.` command we can run the program like any other.
 
@@ -120,12 +120,12 @@ program in one go:
 PROFAN> tcc -run hi.c
 ```
 
-## Writing and compiling in profanOS
+# Writing and compiling in profanOS
 
 In this third approach we will write and compile the program
 directly in profanOS.
 
-### Download TinyCC and start the VM
+## Download TinyCC and start the VM
 
 ```bash
 # Select tcc in the gui addons manager
@@ -135,7 +135,7 @@ LINUX$ make gaddons
 LINUX$ make disk run
 ```
 
-### Writing the program
+## Writing the program
 
 In profanOS you can use the `rim` text editor with syntax highlighting
 to write or edit code. To save the file press `Ctrl` and to exit press
@@ -160,7 +160,7 @@ int main() {
 }
 ```
 
-### Compiling and running the program
+## Compiling and running the program
 
 Compile the C program like last time
 
@@ -173,7 +173,7 @@ PROFAN> . hi.elf
 PROFAN> tcc -run hi.c
 ```
 
-### Recover your program
+## Recover your program
 
 If you want to recover your program in linux, you cat it in the
 serial console.
@@ -187,7 +187,7 @@ PROFAN> cat hi.c > /dev/userial
 In linux the program will be displayed in the terminal, you can
 copy it and paste it into a file.
 
-## Conclusion
+# Conclusion
 
 You have seen three different ways to write and compile a program
 in profanOS. The choice of method depends on your preferences and
@@ -196,7 +196,7 @@ the size of the program you want to write.
 Interpreters for other languages are also available in the addons
 menu such as lua and sulfur 😊
 
-## See also
+# See also
 
 * [Olivine](olivine)
 * [Home Page](Home)

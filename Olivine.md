@@ -1,6 +1,4 @@
-# Olivine
-
-## Quick Presentation
+# Quick Presentation
 
 [Olivine](https://github.com/elydre/profanOS/blob/main/zapps/fatpath/olivine.c)
 is a command line programming language inspired by bash and developed for profanOS.
@@ -13,7 +11,7 @@ Olivine uses substitution to execute lines of code, for example in the code
 `echo Hello !user`, `!user` will be literally replaced by the value of the
 variable !user. And the process is the same for function calls and pseudos.
 
-## Synopsis
+# Synopsis
 
 Without any arguments, olivine will start in interactive mode.
 
@@ -28,9 +26,9 @@ Without any arguments, olivine will start in interactive mode.
 olivine [options] [file]
 ```
 
-## Main Features
+# Main Features
 
-### Quoting
+## Quoting
 
 Olivine supports quoting using single quotes `'`. Inside quotes, the string
 can contain spaces and will not be split into multiple arguments.
@@ -38,7 +36,7 @@ can contain spaces and will not be split into multiple arguments.
 > **Note:** Even words are quoted, variables and subfunctions will still
 > be substituted
 
-### Indentation and Line Breaks
+## Indentation and Line Breaks
 
 Indentation will be ignored by olivine. Each line of code must be separated
 by a line break or a semicolon `;`.
@@ -50,7 +48,7 @@ echo second line
 echo first line; echo second line
 ```
 
-### Comments
+## Comments
 
 Comments are defined using the `//` syntax. Everything after the `//` will be
 ignored by olivine.
@@ -60,7 +58,7 @@ ignored by olivine.
 echo Hello // This is also a comment
 ```
 
-### Functions Calls
+## Functions Calls
 
 If a line does not start with a keyword, it is considered as a function call.
 The function name is the first word of the line and the arguments are the
@@ -75,7 +73,7 @@ Two types of function exist, the internal functions which are in the source
 code in C as well as the *classic* functions which are coded in olivine.
 (see [Internal Functions](#internal-functions) and [Classic Functions](#classic-functions))
 
-### Variables
+## Variables
 
 Variables are set using the `set` internal function which takes two arguments,
 the first one being the name of the variable (without the `!` prefix) and the
@@ -124,7 +122,7 @@ export var 42
 A variable defined outside of a function or declared using the `global` / `export`
 keyword will be accessible from all the functions (see [Classic Functions](#classic-functions)).
 
-### Subfunctions Calls
+## Subfunctions Calls
 
 Subfunctions are functions that are called inside a line of code. They are
 called using the `!(...)` syntax. Arguments are passed in the same way
@@ -134,7 +132,7 @@ as classic function calls
 echo !(subfunction arg1 arg2)
 ```
 
-### Pseudos
+## Pseudos
 
 Pseudos (aka Nicknames) are replaced between all the substitution steps and
 the final call of the function. They have been created in order to simplify
@@ -158,7 +156,7 @@ ll user
 ls -l user
 ```
 
-### File Execution
+## File Execution
 
 The `.` internal function can be used to execute a binary file. The first
 argument is the path to the binary file and the following arguments are the
@@ -188,7 +186,7 @@ exec /path/to/file.olv arg1 arg2
 > the `.olv` extension and contains `//olivine:exec` at the beginning of the
 > first line.
 
-### Features Priority
+## Features Priority
 
 olivine will always execute in the following order even if two elements
 have exactly the same name.
@@ -197,7 +195,7 @@ have exactly the same name.
 KEYWORD > PSEUDO > FUNCTION > INTERNAL FUNCTION > BINARY
 ```
 
-### Eval Function
+## Eval Function
 
 The `eval` internal function can be used to evaluate an expression.
 The number of arguments and spaces will be ignored.
@@ -236,13 +234,13 @@ eval Hi * 3
 eval Hello @ 1 = e
 ```
 
-## Keywords
+# Keywords
 
 Keywords allow you to create conditions, loops and functions to extend the
 possibilities of olivine.
 Capital letters don't matter, `ELSE`, `else` and `eLsE` are the same.
 
-### Conditionals
+## Conditionals
 
 Conditionals are defined using the `IF` keyword followed by the condition.
 The `END` keyword must be used to close the conditional.
@@ -267,7 +265,7 @@ END
 > **Note:** The `ELSE` keyword does not have to follow the END of the
 > condition but can be separated by code 🫠
 
-### For Loops
+## For Loops
 
 For loops are defined using the `FOR` keyword followed by the variable name
 and the list of values. The `END` keyword must be used to close the loop.
@@ -281,7 +279,7 @@ END
 > **Note:** For loops can be slow if the list of values is too long. In this
 > case, it is recommended to use a while loop.
 
-### While Loops
+## While Loops
 
 While loops are defined using the `WHILE` keyword followed by the condition.
 The `END` keyword must be used to close the loop.
@@ -294,7 +292,7 @@ WHILE !(eval !i < 5)
 END
 ```
 
-### Break and Continue
+## Break and Continue
 
 The `BREAK` keyword can be used to exit a loop.
 
@@ -322,7 +320,7 @@ FOR i 1 2 3 4 5
 END
 ```
 
-### Classic Functions
+## Classic Functions
 
 Classic functions are functions that are coded in olivine. They are defined
 using the `FUNC` keyword followed by the name of the function.
@@ -377,7 +375,7 @@ func3
 echo !var
 ```
 
-## Internal Functions
+# Internal Functions
 
 > **Note:** This section is of no importance if you only use Olivine as your
 > shell language.
@@ -412,9 +410,9 @@ internal_function_t internal_functions[] = {
 
 ```
 
-## Built-in Elements
+# Built-in Elements
 
-### Internal Functions
+## Internal Functions
 
 | Name     | Arguments      | Description                                 |
 | -------- | -------------- | ------------------------------------------- |
@@ -439,7 +437,7 @@ internal_function_t internal_functions[] = {
 | `strlen` | `str`          | Returns the length of a string              |
 | `ticks`  |                | Returns the ms since the OS boot            |
 
-### Default Variables
+## Default Variables
 
 | Name    | Description                            |
 | ------- | -------------------------------------- |
