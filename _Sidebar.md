@@ -1,12 +1,14 @@
 [[profanOS Wiki|Home]]
 
-* Setup Instructions
+* Getting Started
   * *Compiling profanOS*
   * *Running profanOS*
-  * *Real Hardware*
 
 * User Guide
-  * [[Olivine|olivine]]
+  * [[Olivine|Olivine]]
+
+* Development Guide
+  * [[My First Program|First-Program]]
 
 * Library Documentation
   * [[Filesys|lib_filesys]]
