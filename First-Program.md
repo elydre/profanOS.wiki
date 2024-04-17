@@ -5,6 +5,12 @@ For reasons of simplicity we will note `LINUX$` the host shell
 prompt which allows you to compile profanOS and `PROFAN>`
 the [Olivine](olivine) shell of profanOS.
 
+## Index
+
+* [Writing and compiling in Linux](#writing-and-compiling-in-linux)
+* [Writing in Linux, Compiling in profanOS](#writing-in-linux-compiling-in-profanos)
+* [Writing and compiling in profanOS](#writing-and-compiling-in-profanos)
+
 # Writing and compiling in Linux
 
 In this first approach we will use linux to write and compile
