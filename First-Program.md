@@ -19,7 +19,7 @@ the following code with your favorite text editor:
 ```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     printf("Hi profanOS!\n");
     return 0;
 }
@@ -62,7 +62,7 @@ file `sys_dir/user/hi.c` and write the program in it.
 ```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     printf("Hi profanOS!\n");
     return 0;
 }
@@ -152,7 +152,7 @@ Write the program in the editor:
 ```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     printf("Hi profanOS!\n");
     return 0;
 }
