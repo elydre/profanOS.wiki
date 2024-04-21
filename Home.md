@@ -20,4 +20,4 @@ Wiki writing is underway! There is a good overview of the features in the [READM
 - [profan lib](lib_profan)
 
 ## Blog-type posts about developping in Profan
-- [The web](The web)
+- [The web](The-web)
