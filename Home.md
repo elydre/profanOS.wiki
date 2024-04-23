@@ -19,5 +19,5 @@ Wiki writing is underway! There is a good overview of the features in the [READM
 - [filesys](lib_filesys)
 - [profan lib](lib_profan)
 
-## Blog-type posts about developping in Profan
+## Sarah's dev Blog
 - [The web](The-web)

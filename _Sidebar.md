@@ -14,5 +14,5 @@
   * [[Filesys|lib_filesys]]
   * [[Profan|lib_profan]]
 
-* Blog-type posts about profanOS
-  * [[The-web|The-web]]
+* Sarah's dev Blog
+  * [[The web|The-web]]
