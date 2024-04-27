@@ -362,7 +362,9 @@ END
 echo !(func2)
 ```
 
-The `global` keyword can be used to declare a variable as global.
+The `global` keyword can be used to set a value of a variable globally,
+global variables should always be assigned with `global` keyword, otherwise
+they will be considered as local variables (to avoid collisions)
 
 ```
 FUNC func3
@@ -373,6 +375,20 @@ func3
 
 // Will print 42
 echo !var
+```
+
+If a variable is declared as global and local in the same function, the local
+variable will be used.
+
+```
+FUNC func4
+    global var 42
+    set var 21
+    echo !var // Will print 21
+END
+
+func4
+echo !var // Will print 42
 ```
 
 # Internal Functions
@@ -448,4 +464,4 @@ internal_function_t internal_functions[] = {
 | spi     | The PID of the the last `.` command    |
 | prompt  | The prompt of the shell                |
 
-*Updated for olivine 0.11 rev 13*
+*Updated for olivine 0.12 rev 1*
