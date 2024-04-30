@@ -4,7 +4,7 @@
 is a command line programming language inspired by bash and developed for profanOS.
 
 Although olivine is developed for the profan environment, it can be used on linux
-by setting `PROFANBUILD` to `0` or with `-DNoProfan` during the build, which will
+by setting `PROFANBUILD` to `0` or with `-DolvUnix` during the build, which will
 disable all profanOS features.
 
 Olivine uses substitution to execute lines of code, for example in the code
