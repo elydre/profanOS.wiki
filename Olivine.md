@@ -3,7 +3,7 @@
 [Olivine](https://github.com/elydre/profanOS/blob/main/zapps/fatpath/olivine.c)
 is a command line programming language inspired by bash and developed for profanOS.
 
-Although olivine is developed for the profan environment, it can be used on a
+Although Olivine is developed for the profan environment, it can be used on a
 lot of systems (see [Cross Platform Build](#cross-platform-build)).
 
 Olivine uses substitution to execute lines of code, for example in the code
@@ -25,7 +25,7 @@ olivine [options] [file] [arg1 arg2 ...]
 - `-p` show file with syntax highlighting
 - `-v` display program's version number
 
-Without any arguments, olivine will start in interactive mode.
+Without any arguments, Olivine will start in interactive mode.
 
 # Main Features
 
@@ -39,7 +39,7 @@ can contain spaces and will not be split into multiple arguments.
 
 ## Indentation and Line Breaks
 
-Indentation will be ignored by olivine. Each line of code must be separated
+Indentation will be ignored by Olivine. Each line of code must be separated
 by a line break or a semicolon `;`.
 
 ```
@@ -52,7 +52,7 @@ echo first line; echo second line
 ## Comments
 
 Comments are defined using the `//` syntax. Everything after the `//` will be
-ignored by olivine. Comments are disabled between quotes.
+ignored by Olivine. Comments are disabled between quotes.
 
 ```
 // This is a comment
@@ -71,7 +71,7 @@ function 'arg1 with spaces' arg2
 ```
 
 Two types of function exist, the internal functions which are in the source
-code in C as well as the *classic* functions which are coded in olivine.
+code in C as well as the *classic* functions which are coded in Olivine.
 (see [Internal Functions](#internal-functions) and [Classic Functions](#classic-functions))
 
 If a function returns a non-empty string, and it is not in a [subfunction](#subfunctions-calls), it will
@@ -202,8 +202,8 @@ See [Pipes](#pipe-processor) section for information about pipes.
 
 ## Olivine Scripts Execution
 
-The `exec` internal function can be used to execute an olivine file in the
-current instance of olivine. The file will be executed as if it was a
+The `exec` internal function can be used to execute an Olivine file in the
+current instance of Olivine. The file will be executed as if it was a
 [function](#Classic-Functions) and the arguments will be passed to the file.
 A variable named `filename` will be set to the name of the file.
 
@@ -217,7 +217,7 @@ exec /path/to/file.olv arg1 arg2
 
 ## Features Priority
 
-olivine will always execute in the following order even if two elements
+Olivine will always execute in the following order even if two elements
 have exactly the same name.
 
 ```
@@ -327,7 +327,7 @@ eval "Hello" > 2
 # Keywords
 
 Keywords allow you to create conditions, loops and functions to extend the
-possibilities of olivine.
+possibilities of Olivine.
 Capital letters don't matter, `ELSE`, `else` and `eLsE` are the same.
 
 ## Conditionals
@@ -412,7 +412,7 @@ END
 
 ## Classic Functions
 
-Classic functions are functions that are coded in olivine. They are defined
+Classic functions are functions that are coded in Olivine. They are defined
 using the `FUNC` keyword followed by the name of the function.
 
 A variable named `!#` is automatically set to the number of arguments passed
@@ -492,7 +492,7 @@ echo !var // Will print 42
 > shell language.
 
 Internal functions are functions that are coded in C and are compiled with the
-olivine binary.
+Olivine binary.
 
 ```c
 char *if_demo(char **input) {
@@ -562,7 +562,7 @@ internal_function_t internal_functions[] = {
 
 # Cross Platform Build
 
-The olivine source code is available on the [profanOS repository]
+The Olivine source code is available on the [profanOS repository]
 (https://github.com/elydre/profanOS/blob/main/zapps/fatpath/olivine.c).
 
 At the top of the file we find defined to facilitate the build on different
@@ -576,7 +576,7 @@ platforms.
 | BIN_AS_PSEUDO | check for binaries in path                       |
 | USE_ENVVARS   | enable environment variables                     |
 
-To build olivine on linux, it is recommended to set `PROFANBUILD` to `0` and
+To build Olivine on linux, it is recommended to set `PROFANBUILD` to `0` and
 `UNIXBUILD` to `1`. The `USE_READLINE` option is also recommended to use the
 readline library for input.
 
@@ -599,12 +599,12 @@ sudo mv olivine /usr/bin
 
 ## Build with minimal features
 
-It is possible to build olivine by deactivating `PROFANBUILD` and `UNIXBUILD`
-to have a minimal version of olivine. Only the programming language will be
+It is possible to build Olivine by deactivating `PROFANBUILD` and `UNIXBUILD`
+to have a minimal version of Olivine. Only the programming language will be
 available, without the shell features.
 
 > Only the headers `stdarg.h`, `stdint.h`, `stdlib.h`, `string.h`, `stdio.h`
-> are required to compile olivine in minimal configuration.
+> are required to compile Olivine in minimal configuration.
 
 ```sh
 # Download the olivine source code
@@ -617,4 +617,4 @@ wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivin
 gcc olivine.c -o olivine
 ```
 
-*Updated for olivine 1.0 rev 5*
+*Updated for Olivine 1.0 rev 5*
