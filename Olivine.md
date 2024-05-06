@@ -3,9 +3,8 @@
 [Olivine](https://github.com/elydre/profanOS/blob/main/zapps/fatpath/olivine.c)
 is a command line programming language inspired by bash and developed for profanOS.
 
-Although olivine is developed for the profan environment, it can be used on linux
-by setting `PROFANBUILD` to `0` or with `-DolvUnix` during the build, which will
-disable all profanOS features.
+Although olivine is developed for the profan environment, it can be used on a
+lot of systems (see [Cross Platform Build](#cross-platform-build)).
 
 Olivine uses substitution to execute lines of code, for example in the code
 `echo Hello !user`, `!user` will be literally replaced by the value of the
@@ -13,18 +12,20 @@ variable !user. And the process is the same for function calls and pseudos.
 
 # Synopsis
 
+```
+olivine [options] [file] [arg1 arg2 ...]
+```
+
+### Options
+
+- `-c` execute argument as code line
+- `-i` start a shell after executing
+- `-h` show this help message and exit
+- `-n` don't execute the init program
+- `-p` show file with syntax highlighting
+- `-v` display program's version number
+
 Without any arguments, olivine will start in interactive mode.
-
-- `-c` Execute the code passed as an argument
-- `-h` Display the help message
-- `-v` Display the version of olivine
-- `-p` Print olivine file with syntax highlighting
-- `-i` Start a shell after the execution of the code
-- `-n` don't execute the init program file
-
-```
-olivine [options] [file]
-```
 
 # Main Features
 
@@ -51,7 +52,7 @@ echo first line; echo second line
 ## Comments
 
 Comments are defined using the `//` syntax. Everything after the `//` will be
-ignored by olivine.
+ignored by olivine. Comments are disabled between quotes.
 
 ```
 // This is a comment
@@ -72,6 +73,9 @@ function 'arg1 with spaces' arg2
 Two types of function exist, the internal functions which are in the source
 code in C as well as the *classic* functions which are coded in olivine.
 (see [Internal Functions](#internal-functions) and [Classic Functions](#classic-functions))
+
+If a function returns a non-empty string, and it is not in a [subfunction](#subfunctions-calls), it will
+be printed.
 
 ## Variables
 
@@ -99,7 +103,7 @@ argument, the name of the variable to delete.
 del var
 ```
 
-Variables on several layers are supported like in php.
+Variables on several layers are supported like in php or bash.
 
 ```
 set a 42
@@ -126,7 +130,7 @@ keyword will be accessible from all the functions (see [Classic Functions](#clas
 
 Subfunctions are functions that are called inside a line of code. They are
 called using the `!(...)` syntax. Arguments are passed in the same way
-as classic function calls
+as classic function calls. Like variables, subfunctions also work in strings.
 
 ```
 echo !(subfunction arg1 arg2)
@@ -156,7 +160,7 @@ ll user
 ls -l user
 ```
 
-## File Execution
+## Binaries Execution
 
 The `.` internal function can be used to execute a binary file. The first
 argument is the path to the binary file and the following arguments are the
@@ -172,6 +176,31 @@ in the `PATH` environment variable, the binary can be executed without `.`.
 // Without dot
 ls -l
 ```
+
+If the last argument of `.` is the symbol `&`, the file will be launched in
+the background, and the PID of the process will be stored in the variable `!spi`.
+
+```
+// Launches the cube in the background
+. /bin/games/cube.elf &
+```
+
+To redirect stdin and stdout of a binary, the `>` and `<` symbols can be used.
+
+```
+// Redirects the output of ls to a file
+ls -l > file.txt
+
+// Redirects the input of more from a file
+more < file.txt
+
+// Redirects the output and input of lua
+lua < program.lua > output.txt
+```
+
+See [Pipes](#pipe-processor) section for information about pipes.
+
+## Olivine Scripts Execution
 
 The `exec` internal function can be used to execute an olivine file in the
 current instance of olivine. The file will be executed as if it was a
@@ -195,10 +224,58 @@ have exactly the same name.
 KEYWORD > PSEUDO > FUNCTION > INTERNAL FUNCTION > BINARY
 ```
 
+## Write Special Characters
+
+Defore execution, the characters `'` (quote) and `!` (variable access) will be
+replaced by another character, to actually write `'` or `!` it is possible to
+add a backslash just before.
+
+```
+// Will print 'Hello World!'
+echo \'Hello World\!\'
+```
+
+to transform a character `!` into its representative so that it can be used as access
+to a variable, it is possible to use the `inter` function (same for `'`) which takes
+a string as an argument and returns the string with the characters transformed.
+
+```
+set var Hi
+
+// Will print Hi
+echo !var
+
+// Will print !var
+echo \!var
+
+// Will print Hi
+echo !(inter \!var)
+```
+
+## Pipe Processor
+
+If during execution one of the arguments is `|` (without quotes), the command
+will be split into two parts and the pipe processor will be used to redirect
+the output of the first command to the input of the second. Unlike POSIX-style
+shells, the pipe processor will not create a new process for each command but
+will execute all the commands one by one in the same process.
+
+```
+echo Hello | rev
+
+ls | rev | cat -e
+```
+
+The pipe processor can be used in a subfunction call, if there is a pipe in the
+last argument, the contents of the pipe will be returned as a string.
+
+```
+echo arg1 !(echo 2gra | rev |) arg3
+```
+
 ## Eval Function
 
 The `eval` internal function can be used to evaluate an expression.
-The number of arguments and spaces will be ignored.
 
 Number operators:
 - `+` Addition
@@ -216,6 +293,8 @@ String operators:
 - `.` Concatenation (with number)
 - `*` Repeat
 - `@` Get character
+- `<` String shift (left)
+- `>` String shift (right)
 - `=` Equal
 - `~` Not equal
 
@@ -223,15 +302,26 @@ Operators priority (from lowest to highest): `= ~ < > @ . + - * / ^`
 
 Parenthesis can be used to change the order of the operations.
 
-The evaluator will attempt to convert the arguments into integers,
-if the operation fails or the operator is only available for
-strings, they will be treated as strings.
+Numbers, strings and operators must be separated by spaces (even parentheses),
+arguments which are not convertible into integers and which are not operators
+either, must be enclosed in double quotes.
 
 ```
-eval 1+2*(3-1)
+eval 1 + 2 * ( 3 - 1 )
 eval 42 = 41 + 1
-eval Hi * 3
-eval Hello @ 1 = e
+eval "Hi" * 3
+eval "Hello" @ 1 = "e"
+eval "!var" = "/path/to/file"
+```
+
+The `<` and `>` operators for strings allow you to cut the start or end.
+
+```
+// Will print He
+eval "Hello" < 3
+
+// Will print llo
+eval "Hello" > 2
 ```
 
 # Keywords
@@ -344,6 +434,11 @@ FUNC double
 END
 ```
 
+> We can note an important difference between bash (like all /bin/sh compatible
+> shells) and Olivine, in Olivine the stdout is not used in functions as an output
+> value. In bash there is no keyword to return a value, it is the stdout content.
+> In Olivine, the stdout is always printed (except in pipes).
+
 All the variables defined inside a function are local to the function and
 cannot be accessed from outside.
 
@@ -432,6 +527,7 @@ internal_function_t internal_functions[] = {
 
 | Name     | Arguments      | Description                                 |
 | -------- | -------------- | ------------------------------------------- |
+| `.`      |`file [args]`   | Executes the binary file                    |
 | `cd`     | `dir`          | Changes the current directory               |
 | `debug`  | `[arg]`        | Prints all variables, pseudos and functions |
 | `del`    | `name [arg]`   | Deletes variables, pseudos or functions     |
@@ -442,7 +538,7 @@ internal_function_t internal_functions[] = {
 | `find`   |`[args]`        | Returns the content of a directory          |
 | `fsize`  | `file`         | Returns the size or `null` if not found     |
 | `global` | `name var`     | Sets the variable `name` to `var` globally  |
-| `.`      |`binfile [args]`| Executes the binary file                    |
+| `inter`  | `str`          | Returns the string with special characters  |
 | `print`  | `...`          | Prints the arguments withouth separators    |
 | `pseudo` | `name val`     | Creates a pseudo                            |
 | `name`   | `path`         | Returns the name of a file / directory      |
@@ -464,4 +560,61 @@ internal_function_t internal_functions[] = {
 | spi     | The PID of the the last `.` command    |
 | prompt  | The prompt of the shell                |
 
-*Updated for olivine 0.12 rev 1*
+# Cross Platform Build
+
+The olivine source code is available on the [profanOS repository]
+(https://github.com/elydre/profanOS/blob/main/zapps/fatpath/olivine.c).
+
+At the top of the file we find defined to facilitate the build on different
+platforms.
+
+| Name          | Description                                      |
+| ------------- | ------------------------------------------------ |
+| PROFANBUILD   | enable profan features                           |
+| UNIXBUILD     | enable unix features (recommended for linux)     |
+| USE_READLINE  | readline library for input (recommended)         |
+| BIN_AS_PSEUDO | check for binaries in path                       |
+| USE_ENVVARS   | enable environment variables                     |
+
+To build olivine on linux, it is recommended to set `PROFANBUILD` to `0` and
+`UNIXBUILD` to `1`. The `USE_READLINE` option is also recommended to use the
+readline library for input.
+
+## Build on Linux
+
+```sh
+# Install readline library (if not already installed)
+sudo apt-get install libreadline-dev
+
+# Download the olivine source code
+wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivine.c
+
+# Compile olivine (Use -DolvUnix to enable unix features)
+# The -O3 option is recommended for better performance
+gcc -DolvUnix olivine.c -O3 -lreadline -o olivine
+
+# [optional] Move the olivine binary to /usr/bin
+sudo mv olivine /usr/bin
+```
+
+## Build with minimal features
+
+it is possible to build olivine by deactivating `PROFANBUILD` and `UNIXBUILD`
+to have a minimal version of olivine. Only the programming language will be
+available, without the shell features.
+
+> only the headers `stdarg.h`, `stdint.h`, `stdlib.h`, `string.h`, `stdio.h`
+> are required to compile olivine.
+
+```sh
+# Download the olivine source code
+wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivine.c
+
+# Edit the olivine.c file and set PROFANBUILD and UNIXBUILD to 0
+# vim olivine.c / nano olivine.c / code olivine.c
+
+# Compile olivine
+gcc olivine.c -o olivine
+```
+
+*Updated for olivine 1.0 rev 5*
