@@ -235,7 +235,7 @@ add a backslash just before.
 echo \'Hello World\!\'
 ```
 
-to transform a character `!` into its representative so that it can be used as access
+To transform a character `!` into its representative so that it can be used as access
 to a variable, it is possible to use the `inter` function (same for `'`) which takes
 a string as an argument and returns the string with the characters transformed.
 
@@ -599,12 +599,12 @@ sudo mv olivine /usr/bin
 
 ## Build with minimal features
 
-it is possible to build olivine by deactivating `PROFANBUILD` and `UNIXBUILD`
+It is possible to build olivine by deactivating `PROFANBUILD` and `UNIXBUILD`
 to have a minimal version of olivine. Only the programming language will be
 available, without the shell features.
 
-> only the headers `stdarg.h`, `stdint.h`, `stdlib.h`, `string.h`, `stdio.h`
-> are required to compile olivine.
+> Only the headers `stdarg.h`, `stdint.h`, `stdlib.h`, `string.h`, `stdio.h`
+> are required to compile olivine in minimal configuration.
 
 ```sh
 # Download the olivine source code
