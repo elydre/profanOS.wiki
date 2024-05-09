@@ -1,10 +1,7 @@
-## Build tools
-
+#### tools
 -   [link script](https://github.com/elydre/profanOS/blob/main/tools/link_elf.ld)
 -   [entry point](https://github.com/elydre/profanOS/blob/main/tools/entry_elf.c)
 -   [generic build](https://github.com/elydre/libs-profan/blob/main/build_generic.sh)
-
-## Libaries
 
 #### libc
 -   [libc.so](https://github.com/elydre/libs-profan/releases/download/latest/libc.so),
