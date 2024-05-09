@@ -7,9 +7,10 @@
 ## Libaries
 
 ### libc
--   [libc.so](https://github.com/elydre/libs-profan/releases/download/latest/libc.so),
-    [libc.a](https://github.com/elydre/libs-profan/releases/download/latest/libc.a)
--   [headers](https://github.com/elydre/profanOS/tree/main/include/zlibs)
+[libc.so](https://github.com/elydre/libs-profan/releases/download/latest/libc.so),
+[libc.a](https://github.com/elydre/libs-profan/releases/download/latest/libc.a)
+
+[headers](https://github.com/elydre/profanOS/tree/main/include/zlibs)
 
 ### libcjson
 -   [libcjson.so](https://github.com/elydre/libs-profan/releases/download/latest/libcjson.so),
