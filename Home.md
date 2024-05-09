@@ -12,6 +12,7 @@ Wiki writing is underway! There is a good overview of the features in the [READM
 
 ## Development Guide
 - [My First Program](First-Program)
+- [Useful Links](Dev-Links)
 
 ## Library Documentation
 - [filesys](lib_filesys)
