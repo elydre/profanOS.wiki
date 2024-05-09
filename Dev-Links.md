@@ -6,18 +6,17 @@
 
 ## Libaries
 
-### libc
-[libc.so](https://github.com/elydre/libs-profan/releases/download/latest/libc.so),
-[libc.a](https://github.com/elydre/libs-profan/releases/download/latest/libc.a)
+**libc**
+-   [libc.so](https://github.com/elydre/libs-profan/releases/download/latest/libc.so),
+    [libc.a](https://github.com/elydre/libs-profan/releases/download/latest/libc.a)
+-   [headers](https://github.com/elydre/profanOS/tree/main/include/zlibs)
 
-[headers](https://github.com/elydre/profanOS/tree/main/include/zlibs)
-
-### libcjson
+**libcjson**
 -   [libcjson.so](https://github.com/elydre/libs-profan/releases/download/latest/libcjson.so),
     [libcjson.a](https://github.com/elydre/libs-profan/releases/download/latest/libcjson.a)
 -   [cJSON.h](https://github.com/elydre/libs-profan/blob/main/_headers/libcjson/cJSON.h)
 
-### libm
+**libm**
 -   [libm.so](https://github.com/elydre/libs-profan/releases/download/latest/libm.so),
     [libm.a](https://github.com/elydre/libs-profan/releases/download/latest/libm.a)
 -   [complex.h](https://github.com/elydre/libs-profan/blob/main/_headers/libm/complex.h),
@@ -25,31 +24,31 @@
     [libm.h](https://github.com/elydre/libs-profan/blob/main/_headers/libm/libm.h),
     [math.h](https://github.com/elydre/libs-profan/blob/main/_headers/libm/math.h)
 
-### liboe
+**liboe**
 -   [liboe.so](https://github.com/elydre/libs-profan/releases/download/latest/liboe.so),
     [liboe.a](https://github.com/elydre/libs-profan/releases/download/latest/liboe.a)
 -   [oeuf.h](https://github.com/asqel/oeuf/blob/main/oeuf.h)
 
-### libpm
+**libpm**
 -   [libpm.so](https://github.com/elydre/libs-profan/releases/download/latest/libpm.so),
     [libpm.a](https://github.com/elydre/libs-profan/releases/download/latest/libpm.a)
 -   [math.h](https://github.com/elydre/profanOS/tree/main/include/zlibs/profan/math.h)
 
-### libtcc
+**libtcc**
 -   [libtcc.a](https://github.com/elydre/tinycc-profan/releases/download/latest/libtcc.a)
 -   [tcc headers](https://github.com/elydre/tinycc-profan/tree/mob/include)
 
-### libupng
+**libupng**
 -   [libupng.so](https://github.com/elydre/libs-profan/releases/download/latest/libupng.so),
     [libupng.a](https://github.com/elydre/libs-profan/releases/download/latest/libupng.a)
 -   [upng.h](https://github.com/elydre/libs-profan/blob/main/_headers/libupng/upng.h)
 
-### libvgui
+**libvgui**
 -   [libvgui.so](https://github.com/elydre/libs-profan/releases/download/latest/libvgui.so),
     [libvgui.a](https://github.com/elydre/libs-profan/releases/download/latest/libvgui.a)
 -   [vgui.h](https://github.com/elydre/libs-profan/blob/main/_headers/libvgui/vgui.h)
 
-### libz
+**libz**
 -   [libz.so](https://github.com/elydre/libs-profan/releases/download/latest/libz.so),
     [libz.a](https://github.com/elydre/libs-profan/releases/download/latest/libz.a)
 -   [zlib.h](https://github.com/elydre/libs-profan/blob/main/_headers/libz/zlib.h)
