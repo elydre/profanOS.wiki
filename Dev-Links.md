@@ -37,7 +37,7 @@
 -   [schrift.h](https://github.com/elydre/libatron/blob/main/_headers/libschrift/schrift.h)
 
 **libSDL2** - Simple DirectMedia Layer
--   [libSDL2](https://github.com/elydre/libatron/releases/download/latest/libSDL2.so)
+-   [libSDL2.so](https://github.com/elydre/libatron/releases/download/latest/libSDL2.so)
 -   [SDL2 headers](https://github.com/asqel/SDL/tree/SDL2/include)
 
 **libtcc** - Tiny C Compiler library
