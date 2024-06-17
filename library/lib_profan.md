@@ -17,9 +17,9 @@ used to write userland programs.
 - [profan_kb_get_char](#profan_kb_get_char)
 - [profan_wait_pid](#profan_wait_pid)
 - [open_input](#open_input)
-- [open_input_keyboard](#open_input_keyboard)
+  - [open_input_keyboard](#open_input_keyboard)
   - [open_input_serial](#open_input_serial)
-  - [serial_debug](#serial_debug)
+- [serial_debug](#serial_debug)
 - [profan_cleanup](#profan_cleanup)
 - [run_ifexist](#run_ifexist)
 
