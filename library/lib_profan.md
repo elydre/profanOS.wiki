@@ -231,8 +231,8 @@ Supported magical numbers:
 | `'#' '!' '/'`      | Shebang  | standard shebang            |
 | `0x55 0x89 0xE5`   | x86      | x86 machine code            |
 
-Elf files will be run with `deluge` dynamical linker.
-Machine should have a entry point at `0xB0000000`.
+Elf files will be run with `deluge` dynamical linker, Machine code
+should have a entry point at `0xB0000000`.
 
 ```c
 #define run_ifexist(path, argc, argv) \
