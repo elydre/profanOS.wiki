@@ -26,6 +26,7 @@ used to write userland programs.
 ## userspace_reporter
 Report a message to the user. This function is used by the
 kernel to report errors to the user.
+
 ```c
 int userspace_reporter (
     char *message
@@ -114,6 +115,7 @@ Call [open_input_keyboard](#open_input_keyboard) if the terminal
 is not a serial port, otherwise call [open_input_serial](#open_input_serial).
 Returns the input buffer and edits the size pointer to the size of the
 buffer. The buffer must be freed after usage. Returns NULL on failure.
+
 ```c
 char *open_input(
     int *size
@@ -130,6 +132,7 @@ and append it to the output buffer. Returns a pointer to the
 output buffer and edits the size pointer to the size of the
 buffer after '\n' is pressed. The buffer must be freed after
 usage. Returns NULL on failure.
+
 ```c
 char *open_input_keyboard (
     int *size,
@@ -147,6 +150,7 @@ display it on the given serial port and append it to the output
 buffer. Returns a pointer to the output buffer and edits the
 size pointer to the size of the buffer after '\n' is received.
 The buffer must be freed after usage. Returns NULL on failure.
+
 ```c
 char *open_input_serial (
     int *size,
@@ -160,6 +164,7 @@ char *open_input_serial (
 
 ## serial_debug
 Exactly like printf, but sends the output to the serial portA.
+
 ```c
 int serial_debug (
     char *frm,
@@ -187,6 +192,7 @@ Run a program if it exists. The program will be run in a new
 process. If pid_ptr is not NULL, it will be set to the pid of
 the new process. Returns -1 on failure and the exit code of the
 process on success (0 if the process was not finished).
+
 ```c
 typedef struct {
     char *path;
