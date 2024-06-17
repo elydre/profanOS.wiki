@@ -13,6 +13,10 @@
     [libcjson.a](https://github.com/elydre/libatron/releases/download/latest/libcjson.a)
 -   [cJSON.h](https://github.com/elydre/libatron/blob/main/_headers/libcjson/cJSON.h)
 
+**libgcc** - GCC runtime library
+-   [libgcc.so](https://github.com/elydre/libatron/releases/download/latest/libgcc.so),
+    [libgcc.a](https://github.com/elydre/libatron/releases/download/latest/libgcc.a)
+
 **libm** - Standard C math library
 -   [libm.so](https://github.com/elydre/libatron/releases/download/latest/libm.so),
     [libm.a](https://github.com/elydre/libatron/releases/download/latest/libm.a)
