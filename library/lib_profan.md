@@ -102,7 +102,7 @@ If the given pid is the current process, it will return
 immediately 0.
 
 ```c
-int profan_wait_pid(
+int profan_wait_pid (
     uint32_t pid
 );
 ```
@@ -117,7 +117,7 @@ Returns the input buffer and edits the size pointer to the size of the
 buffer. The buffer must be freed after usage. Returns NULL on failure.
 
 ```c
-char *open_input(
+char *open_input (
     int *size
 );
 ```
