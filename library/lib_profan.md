@@ -20,7 +20,6 @@ used to write userland programs.
 - [open_input_keyboard](#open_input_keyboard)
   - [open_input_serial](#open_input_serial)
   - [serial_debug](#serial_debug)
-- [profan_open](#profan_open)
 - [profan_cleanup](#profan_cleanup)
 - [run_ifexist](#run_ifexist)
 
@@ -171,21 +170,6 @@ int serial_debug (
 - `frm`: The format string.
 - `...`: The arguments to the format string.
 - *Returns*: The number of characters printed.
-
-## profan_open
-Implement the "fcmtl.h" open function. Mode is ignored.
-```c
-int profan_open (
-    char *path,
-    int flags,
-    ...
-);
-```
-
-- `path`: The path to the file.
-- `flags`: The flags to open the file with.
-- `...`: The mode to open the file with (ingored).
-- *Returns*: The file descriptor.
 
 # profan_cleanup
 Clean all freeable memory **affter** the program has finished.
