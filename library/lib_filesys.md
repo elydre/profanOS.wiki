@@ -165,7 +165,7 @@ sid_t fu_path_to_sid (
 
 #### fu_simplify_path
 ```c
-void fu_simplify_path(
+void fu_simplify_path (
     char *path
 );
 ```
