@@ -1,5 +1,6 @@
 # profan Library
-Profan is a library with small practical additions to the
+
+profan is a library with small practical additions to the
 standard C library and other internal functions. It can be
 used to write userland programs.
 
@@ -74,7 +75,7 @@ to the scancodes.
 ```c
 int profan_kb_load_map (
     char *path
-);  
+);
 ```
 
 - `path`: The path to the keymap file.
@@ -219,7 +220,7 @@ int run_ifexist_full (
 - `pid_ptr`: A pointer to the pid of the new process.
 - *Returns*: The exit code of the process on success, -1 on failure.
 
-> [!NOTE]  
+> [!NOTE]
 > `argv` must start with the name of the program but must not
 > necessarily end with a NULL pointer but `envp` must end with
 > a NULL pointer!
