@@ -182,13 +182,11 @@ int panda_change_font (
 
 ### panda_screen_backup
 Generate a backup of the screen, the function will allocate memory for the
-backup and return a pointer to it. **You need to free the memory with
-[panda_screen_free](#panda_screen_free)**.
+backup and return a pointer to it. **You need to free the memory** with
+[panda_screen_free](#panda_screen_free).
 
 ```c
-void *panda_screen_backup (
-    void
-);
+void *panda_screen_backup (void);
 ```
 
 - *Returns*: Pointer to the backup
