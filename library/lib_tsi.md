@@ -54,7 +54,7 @@ are supported:
 ## Functions
 
 ### tsi_start
-Open a new TSI interface (#the-interface) with the given title and string.
+Open a new TSI [interface](#the-interface) with the given title and string.
 The string is the data to be displayed on the interface. Lines are separated
 by '\n' and the string must be null-terminated. Function only returns after
 the user exits the interface.
@@ -71,7 +71,7 @@ int tsi_start (
 - **Returns**: 0 on success, 1 on failure.
 
 ### tsi_start_array
-Open a new TSI interface (#the-interface) with the given title and array of
+Open a new TSI [interface](#the-interface) with the given title and array of
 strings. The array must represent the lines of the interface and must be
 null-terminated. Each line must be null-terminated or terminated by '\n'.
 If a line is greater than the maximum width of the interface, it will be

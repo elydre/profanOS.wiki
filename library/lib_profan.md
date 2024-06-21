@@ -177,7 +177,7 @@ int serial_debug (
 - `...`: The arguments to the format string.
 - *Returns*: The number of characters printed.
 
-# profan_cleanup
+## profan_cleanup
 Clean all freeable memory **affter** the program has finished.
 Works only if the program has been loaded with `deluge`, for
 binary files use `c_mem_free_all()` instead.
