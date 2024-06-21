@@ -8,6 +8,16 @@ create a simple interface in the terminal.
 - [libtsi](https://github.com/elydre/profanOS/blob/main/zlibs/libtsi)
 - [libtsi.h](https://github.com/elydre/profanOS/blob/main/include/zlibs/profan/libtsi.h)
 
+### Index
+
+- [The interface](#the-interface)
+  - [Controls](#controls)
+  - [ANSI support](#ansi-support)
+- [Functions](#functions)
+  - [tsi_start](#tsi_start)
+  - [tsi_start_array](#tsi_start_array)
+- [Example](#example)
+
 ### Compilation
 
 To compile a file with the library with `make disk`, add the following line to
