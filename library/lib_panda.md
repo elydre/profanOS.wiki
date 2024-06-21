@@ -67,8 +67,9 @@ Panda supports some ANSI escape codes. The following codes are supported:
 
 - `\033[2J` - Clear screen
 - `\033[0m` - Reset color
-- `\033[3*m` - Set text color (* is the color code)
-- `\033[4*m` - Set background (* is the color code)
+- `\033[3*m` - Set text color (* is the color)
+- `\033[4*m` - Set background (* is the color)
+- `\033[9*m` - Set text bright color (* is the color)
 - `\033[H` - Move cursor to top left
 - `\033[*A` - Move cursor up (* is lines count)
 - `\033[*B` - Move cursor down (* is lines count)
