@@ -17,6 +17,7 @@ Wiki writing is underway! There is a good overview of the features in the [READM
 ## Library Documentation
 - [panda](lib_panda)
 - [profan lib](lib_profan)
+- [libtsi](lib_tsi)
 - [*filesys*](lib_filesys)
 
 ## Sarah's dev Blog
