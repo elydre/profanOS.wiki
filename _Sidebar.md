@@ -12,8 +12,9 @@
   * [[Useful Links|Dev-Links]]
 
 * Library Documentation
+  * [[profan|lib_profan]]
+  * [[panda|lib_panda]]
   * [[Filesys|lib_filesys]]
-  * [[Profan|lib_profan]]
 
 * Sarah's dev Blog
   * [[The web|The-web]]

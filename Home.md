@@ -15,8 +15,9 @@ Wiki writing is underway! There is a good overview of the features in the [READM
 - [Useful Links](Dev-Links)
 
 ## Library Documentation
-- [filesys](lib_filesys)
+- [panda](lib_panda)
 - [profan lib](lib_profan)
+- [*filesys*](lib_filesys)
 
 ## Sarah's dev Blog
 - [The web](The-web)
