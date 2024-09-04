@@ -89,8 +89,8 @@ Set a character at a specific position on the screen,
 void panda_set_char (
     uint32_t x,
     uint32_t y,
-    uint8_t c,
-    uint8_t color
+    uint8_t  c,
+    uint8_t  color
 );
 ```
 
@@ -109,8 +109,8 @@ current one, if the color is `-1`, the current color will be used.
 ```c
 uint8_t panda_print_string (
     const char *string,
-    int len,
-    int tmp_color
+    int         len,
+    int         tmp_color
 );
 ```
 
