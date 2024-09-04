@@ -10,12 +10,10 @@
 * Development Guide
   * [[My First Program|First-Program]]
   * [[Useful Links|Dev-Links]]
+  * [[System Calls|syscall]]
 
 * Library Documentation
   * [[profan|lib_profan]]
   * [[panda|lib_panda]]
   * [[Filesys|lib_filesys]]
   * [[libtsi|lib_tsi]]
-
-* Sarah's dev Blog
-  * [[The web|The-web]]
