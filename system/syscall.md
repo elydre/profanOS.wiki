@@ -94,8 +94,9 @@ callable in assembler with their ID...
 
 ### File System
 
-File system syscalls are really low-level, you should probably use the
-[filesys](lib_filesys) kernel module or a part of libC instead.
+> [!NOTE]
+> File system syscalls are really low-level, you should probably use the
+> [filesys](lib_filesys) kernel module or a part of libC instead.
 
 #### 0: fs_get_default
 Returns a pointer to the default file system structure.
@@ -209,7 +210,7 @@ uint32_t syscall_fs_init (
 Get or set the metadata of a container.
 
 ```c
-char *syscall_fs_meta(
+char *syscall_fs_meta (
     filesys_t *fs,
     uint32_t   sid,
     char      *meta
@@ -223,89 +224,235 @@ char *syscall_fs_meta(
 
 ### Kernel Memory Allocation
 
+> [!NOTE]
+> The libC functions provide a more user-friendly way to allocate memory.
+
 #### 8: mem_alloc
+Use kernel memory allocation to allocate memory.
 
 ```c
-uint32_t syscall_mem_alloc(uint32_t size, uint32_t align, int type);
+uint32_t syscall_mem_alloc (
+    uint32_t size,
+    uint32_t align,
+    int     state
+);
 ```
+
+- `size`: Size of the memory to allocate
+- `align`: Alignment of the memory
+- `state`: Type of allocation
+- *Returns*: Address of the allocated memory
+
+State as no impact on the allocation, it is just a way to categorize the memory
+allocation to track it and free it later.
+
+| State | Description   |
+| ----- | ------------- |
+| `0`   | free          |
+| `1`   | simple alloc  |
+| `2`   | initial block |
+| `3`   | mm struct     |
+| `4`   | process stack |
+| `5`   | loaded lib    |
+| `6`   | as kernel     |
+| `7`   | scuba vpage   |
 
 #### 9: mem_free
+Free a memory block allocated by `mem_alloc`.
 
 ```c
-int syscall_mem_free(uint32_t addr);
+int syscall_mem_free (
+    uint32_t addr
+);
 ```
+
+- `addr`: Address of the memory block to free
+- *Returns*: **`0` on error, `1` on success**
 
 #### 10: mem_free_all
+Free all memory blocks allocated by a process.
+
+> [!WARNING]
+> This function is dangerous, it will free all memory blocks allocated by the
+> process, including the dynamic linker! Use [profan_cleanup](lib_profan#profan_cleanup)
+> of the `profan.h` header instead.
 
 ```c
-int syscall_mem_free_all(int pid);
+int syscall_mem_free_all (
+    int pid
+);
 ```
+
+- `pid`: Process ID
+- *Returns*: number of freed blocks
 
 #### 11: mem_get_alloc_size
+Get the size of an allocated memory block.
 
 ```c
-uint32_t syscall_mem_get_alloc_size(uint32_t addr);
+uint32_t syscall_mem_get_alloc_size (
+    uint32_t addr
+);
 ```
+
+- `addr`: Address of the memory block
+- *Returns*: Size of the memory block
 
 #### 12: mem_info
+Get information about memory and memory allocation.
 
 ```c
-int syscall_mem_info(int mode, int arg);
+int syscall_mem_info (
+    int mode,
+    int arg
+);
 ```
+
+- `mode`: Information to get
+- `arg`: Argument for the information
+- *Returns*: Information
+
+| Mode | Description            |
+|------|------------------------|
+|  `0` | physical memory size   |
+|  `1` | base address           |
+|  `2` | MEM_PARTS size         |
+|  `3` | MEM_PARTS addr         |
+|  `4` | total alloc count      |
+|  `5` | total free count       |
+|  `6` | used memory size       |
+|  `7` | ca count by task `arg` |
+|  `8` | ca size by task `arg`  |
+|  `9` | ca count of type `arg` |
+| `10` | ca size of type `arg`  |
 
 ### Clock and Timer
 
 #### 13: timer_get_ms
+Returns the number of milliseconds since the system started.
 
 ```c
-uint32_t syscall_timer_get_ms(void);
+uint32_t syscall_timer_get_ms (void);
 ```
+
+- *Returns*: Number of milliseconds
 
 #### 14: time_get
+Returns the current time in a `tm_t` structure.
 
 ```c
-int syscall_time_get(tm_t *tm);
+int syscall_time_get (
+    tm_t *tm
+);
 ```
+
+- `tm`: Pointer to the `tm_t` structure
 
 ### Console and Display
 
 #### 15: font_get
+Returns a pointer to the raw kernel font data.
 
 ```c
-uint8_t *syscall_font_get(void);
+uint8_t *syscall_font_get (void);
 ```
+
+- *Returns*: Pointer to the font data
 
 #### 16: kcnprint
+Prints a string to the kernel console, ANSI codes are supported.
 
 ```c
-int syscall_kcnprint(char *str, int len, char color);
+int syscall_kcnprint (
+    char *str,
+    int   len,
+    char  color
+);
 ```
+
+- `str`: String to print
+- `len`: Length of the string
+- `color`: Color of the beginning of the string
+- *Returns*: Number of printed characters
 
 #### 17: get_cursor
+Returns the current position of the kernel cursor on the screen.
 
 ```c
-int syscall_get_cursor(void);
+int syscall_get_cursor (void);
 ```
 
+- *Returns*: Cursor position :)
+
 #### 18: vesa_info
+Get information about the VESA mode.
 
 ```c
-int syscall_vesa_info(int mode);
+int syscall_vesa_info (
+    int mode
+);
+```
+
+- `mode`: Information to get
+
+| Mode | Description           |
+|------|-----------------------|
+| `0`  | width                 |
+| `1`  | height                |
+| `2`  | pitch                 |
+| `3`  | framebuffer address   |
+| `4`  | state (active or not) |
+
+The following defines are available to get the information:
+
+```c
+#define syscall_vesa_width()   syscall_vesa_info(0)
+#define syscall_vesa_height()  syscall_vesa_info(1)
+#define syscall_vesa_pitch()   syscall_vesa_info(2)
+#define syscall_vesa_fb() ((void *) syscall_vesa_info(3))
+#define syscall_vesa_state()   syscall_vesa_info(4)
 ```
 
 ### Serial I/O
 
-#### 19: serial_read
+The following defines are available to use the serial ports:
 
 ```c
-int syscall_serial_read(int port, char *buf, uint32_t size);
+#define SERIAL_PORT_A 0x3F8
+#define SERIAL_PORT_B 0x2F8
 ```
+
+#### 19: serial_read
+Reads data from a serial port.
+
+```c
+int syscall_serial_read(
+    int      port,
+    char    *buf,
+    uint32_t size
+);
+```
+
+- `port`: Serial port address
+- `buf`: Buffer to store the data
+- `size`: Number of bytes to read
+- *Returns*: Number of bytes read
 
 #### 20: serial_write
+Writes data to a serial port.
 
 ```c
-int syscall_serial_write(int port, char *buf, uint32_t size);
+int syscall_serial_write(
+    int      port,
+    char    *buf,
+    uint32_t size
+);
 ```
+
+- `port`: Serial port address
+- `buf`: Buffer to write
+- `size`: Number of bytes to write
+- *Returns*: Number of bytes written
 
 ### Keyboard and Mouse
 
