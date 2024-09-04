@@ -457,147 +457,389 @@ int syscall_serial_write(
 ### Keyboard and Mouse
 
 #### 21: sc_to_char
+Use the kernel keymap to convert a scancode to a character.
+
+> [!NOTE]
+> the [profan_kb_get_char](lib_profan#profan_kb_get_char) function of the `profan.h`
+> header follows the current loaded keymap and is more user-friendly.
 
 ```c
-char syscall_sc_to_char(int scancode, int shift);
+char syscall_sc_to_char (
+    int scancode,
+    int shift
+);
 ```
+
+- `scancode`: Scancode to convert
+- `shift`: Shift state
+- *Returns*: Converted character
 
 #### 22: sc_get
+Get the oldest scancode from the keyboard buffer.
 
 ```c
-int syscall_sc_get(void);
+int syscall_sc_get (void);
 ```
 
+- *Returns*: Scancode
+
 #### 23: mouse_call
+Get information about the mouse.
 
 ```c
-int syscall_mouse_call(int mode, int arg);
+int syscall_mouse_call (
+    int mode,
+    int arg
+);
+```
+
+| Mode | Description            |
+|------|------------------------|
+| `0`  | get x position         |
+| `1`  | get y position         |
+| `2`  | get button state       |
+| `3`  | set x position         |
+| `4`  | set y position         |
+| `5`  | reset mouse            |
+
+The following defines are available in the `profan/mouse.h` header to use the
+mouse call function:
+
+```c
+#define mouse_get_x() syscall_mouse_call(0, 0)
+#define mouse_get_y() syscall_mouse_call(1, 0)
+
+#define mouse_get_button(button) syscall_mouse_call(2, button)
+
+#define mouse_set_x(x) syscall_mouse_call(3, x)
+#define mouse_set_y(y) syscall_mouse_call(4, y)
+
+#define mouse_reset() syscall_mouse_call(5, 0)
 ```
 
 ### System Management
 
 #### 24: sys_set_reporter
+Map a function to the kernel reporter or reset it.
 
 ```c
-int syscall_sys_set_reporter(void *func);
+int syscall_sys_set_reporter (
+    void *func
+);
 ```
+
+- `func`: Function pointer (`NULL` to reset)
+- *Returns*: `0` on success, `1` on error
 
 #### 25: sys_power
+Reboot or shutdown the system.
 
 ```c
-int syscall_sys_power(int mode);
+int syscall_sys_power (
+    int mode
+);
 ```
+
+- `mode`: Action to do
+- *Returns*: `0` on success, `1` on error
+
+| Mode | Description |
+|------|-------------|
+| `0`  | reboot      |
+| `1`  | shutdown    |
 
 #### 26: sys_kinfo
+Get information about the kernel version.
 
 ```c
-char *syscall_sys_kinfo(void);
+char *syscall_sys_kinfo (void);
 ```
+
+- *Returns*: Kernel version
 
 #### 27: binary_exec
+Execute a binary file with arguments and environment variables.
+The function will replace the current page directory with a new one
+and jump to the binary file (similar to the `execve` function).
+
+> [!WARNING]
+> The libC or [run_ifexist](lib_profan#run_ifexist) function is probably
+> a better way to run a program safely.
 
 ```c
-int syscall_binary_exec(uint32_t addr, int argc, char **argv, char **envp);
+int syscall_binary_exec(
+    uint32_t sid,
+    int      argc,
+    char   **argv,
+    char   **envp
+);
 ```
+
+- `sid`: Sector ID of the binary file
+- `argc`: Number of arguments
+- `argv`: Arguments
+- `envp`: Environment variables
+- *Returns*: `0` on success, `1` on error
 
 ### Process Management
 
+profanOS processes management functions are a bit different from the standard
+POSIX functions, some of the POSIX functions are available in the libC too.
+
 #### 28: process_auto_schedule
+Disable or enable the automatic process scheduling, if disabled, the kernel will not
+automatically switch to the next process.
+
+> [!NOTE]
+> If the scheduling is disabled twice, it should be enabled twice to work again.
 
 ```c
-int syscall_process_auto_schedule(int enable);
+int syscall_process_auto_schedule (
+    int enable
+);
 ```
+
+- `enable`: Enable or disable
+- *Returns*: `0` on success, `1` on error
 
 #### 29: process_create
+Create a new process with a function pointer.
 
 ```c
-int syscall_process_create(void *func, int copy_page, char *name, int argc, uint32_t *argv);
+int syscall_process_create (
+    void     *func,
+    int       copy_page,
+    char     *name,
+    int       argc,
+    uint32_t *argv
+);
 ```
+
+- `func`: Function pointer
+- `copy_page`: Copy the parent page directory
+- `name`: Name of the process
+- `argc`: Number of arguments
+- `argv`: Arguments (32bit numbers pushed on the stack)
+- *Returns*: Process ID
+
+> [!NOTE]
+> To push a struct on the stack, you should cut it into 32bit numbers
+> and increment the argument count.
 
 #### 30: process_fork
+Fork the current process (exactly like the `fork` function).
 
 ```c
-int syscall_process_fork(void);
+int syscall_process_fork (void);
 ```
+
+- *Returns*: Process ID of the child process
 
 #### 31: process_sleep
+Put a process to sleep for a number of milliseconds. The process will not be
+scheduled until the time is over.
 
 ```c
-int syscall_process_sleep(uint32_t pid, uint32_t ms);
+int syscall_process_sleep (
+    uint32_t pid,
+    uint32_t ms
+);
 ```
+
+- `pid`: Process ID
+- `ms`: Number of milliseconds
+
+> [!NOTE]
+> `ms` can be `0` to switch to the next process immediately (like `yield`),
+> `UINT32_MAX` to sleep forever or any other value to sleep for a number of
+> milliseconds.
 
 #### 32: process_wakeup
+Wakeup a sleeping process.
 
 ```c
-int syscall_process_wakeup(uint32_t pid);
+int syscall_process_wakeup (
+    uint32_t pid
+);
 ```
+
+- `pid`: Process ID
+- *Returns*: `0` on success, `1` on error
 
 #### 33: process_handover
+Handover a process to another process. Similar to `process_wakeup` +
+`process_sleep` but in one function.
 
 ```c
-int syscall_process_handover(uint32_t pid);
+int syscall_process_handover (
+    uint32_t pid
+);
 ```
+
+- `pid`: Process ID
+- *Returns*: `0` on success, `1` on error
 
 #### 34: process_exit
+Kill a process and free its memory.
 
 ```c
-int syscall_process_exit(uint32_t pid, int retcode, int show_leaks);
+int syscall_process_exit (
+    uint32_t pid,
+    int      retcode,
+    int      show_leaks
+);
 ```
+
+- `pid`: Process ID
+- `retcode`: Return code of the process
+- `show_leaks`: Show memory leaks
 
 #### 35: process_pid
+Get the PID of the current process.
 
 ```c
-uint32_t syscall_process_pid(void);
+uint32_t syscall_process_pid (void);
 ```
+
+- *Returns*: Process ID
 
 #### 36: process_info
+Get information about a process.
 
 ```c
-uint32_t syscall_process_info(uint32_t pid, int mode);
+uint32_t syscall_process_info (
+    uint32_t pid,
+    int      mode
+);
 ```
+
+- `pid`: Process ID
+- `mode`: Information to get
+
+| Mode  | Description          |
+|-------|----------------------|
+| `0`   | parent PID           |
+| `1`   | state                |
+| `2`   | sleep timeout        |
+| `3`   | run time             |
+| `4`   | exit code            |
+| `5`   | name                 |
+
+The following defines are available to get the information:
+
+```c
+#define PROCESS_INFO_PPID       0
+#define PROCESS_INFO_STATE      1
+#define PROCESS_INFO_SLEEP_TO   2
+#define PROCESS_INFO_RUN_TIME   3
+#define PROCESS_INFO_EXIT_CODE  4
+#define PROCESS_INFO_NAME       5
+```
+
+| State | Description          |
+|-------|----------------------|
+| `0`   | running              |
+| `1`   | waiting              |
+| `2`   | time sleep           |
+| `3`   | forever sleep        |
+| `4`   | killed               |
+| `5`   | dead                 |
+| `6`   | idle process (pid 1) |
 
 #### 37: process_list_all
+List all the alive processes.
 
 ```c
-int syscall_process_list_all(uint32_t *buf, int max);
+int syscall_process_list_all (
+    uint32_t *buf,
+    int       max
+);
 ```
+
+- `buf`: Buffer to store the PIDs
+- `max`: Size of the buffer
+- *Returns*: Number of PIDs
 
 ### Kernel Modules
 
 #### 38: pok_load
+Load a kernel module from a path
 
 ```c
-int syscall_pok_load(char *path, uint32_t id);
+int syscall_pok_load (
+    char    *path,
+    uint32_t id
+);
 ```
+
+- `path`: Path to the module
+- `id`: ID of the module
+- *Returns*: function count or error code
+
+| Error code | Description               |
+|------------|---------------------------|
+| `-1` | file not found                  |
+| `-2` | invalid module id range         |
+| `-3` | file is not a dynamic ELF       |
+| `-4` | ELF relocation failed           |
+| `-5` | failed to read functions        |
+| `-6` | init function exited with error |
 
 #### 39: pok_unload
+Unload a kernel module
 
 ```c
-int syscall_pok_unload(uint32_t id);
+int syscall_pok_unload (
+    uint32_t id
+);
 ```
+
+- `id`: ID of the module
+- *Returns*: `0` on success, `1` on error
 
 ### Virtual Memory
 
 #### 40: scuba_generate
+Allocate and map virtual page(s) to physical memory.
 
 ```c
 void *syscall_scuba_generate(void *virt, uint32_t count);
 ```
 
+- `virt`: Virtual address
+- `count`: Number of following pages
+- *Returns*: physical address
+
 #### 41: scuba_map
+Map a virtual page to physical memory.
 
 ```c
 int syscall_scuba_map(void *virt, void *phys, int child_copy);
 ```
 
+- `virt`: Virtual address
+- `phys`: Physical address
+- `child_copy`: Copy the page in future children
+- *Returns*: `0` on success, `1` on error
+
 #### 42: scuba_unmap
+Unmap a virtual page.
 
 ```c
 int syscall_scuba_unmap(void *virt);
 ```
 
+- `virt`: Virtual address
+- *Returns*: `0` on success, `1` on error
+
 #### 43: scuba_phys
+Get the physical address of a virtual address.
 
 ```c
 void *syscall_scuba_phys(void *virt);
 ```
+
+- `virt`: Virtual address
+- *Returns*: Physical address
+
+*updated for generic kernel 1.2.1*
