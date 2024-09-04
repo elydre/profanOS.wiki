@@ -13,6 +13,7 @@ Wiki writing is underway! There is a good overview of the features in the [READM
 ## Development Guide
 - [My First Program](First-Program)
 - [Useful Links](Dev-Links)
+- [System Calls](syscall)
 
 ## Library Documentation
 - [panda](lib_panda)
