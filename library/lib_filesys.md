@@ -1,5 +1,9 @@
 # File System Library
 
+> [!WARNING]
+> This page is under construction and may not be accurate...
+> Contact me on Discord `@pf4` for details or questions :)
+
 ## Definitions
 ```c
 #define NULL_SID ((sid_t) {0, 0})
@@ -20,7 +24,7 @@ int fu_is_dir (
 #### fu_get_dir_content
 ```c
 int fu_get_dir_content (
-    sid_t dir_sid,
+    sid_t   dir_sid,
     sid_t **ids,
     char ***names
 );
@@ -46,7 +50,7 @@ int fu_remove_element_from_dir (
 #### fu_dir_create
 ```c
 sid_t fu_dir_create (
-    int device_id,
+    int   device_id,
     char *path
 );
 ```
@@ -63,7 +67,7 @@ int fu_is_file (
 #### fu_file_create
 ```c
 sid_t fu_file_create (
-    int device_id,
+    int   device_id,
     char *path
 );
 ```
@@ -71,8 +75,8 @@ sid_t fu_file_create (
 #### fu_file_read
 ```c
 int fu_file_read (
-    sid_t file_sid,
-    void *buf,
+    sid_t    file_sid,
+    void    *buf,
     uint32_t offset,
     uint32_t size
 );
@@ -81,8 +85,8 @@ int fu_file_read (
 #### fu_file_write
 ```c
 int fu_file_write (
-    sid_t file_sid,
-    void *buf,
+    sid_t    file_sid,
+    void    *buf,
     uint32_t offset,
     uint32_t size
 );
@@ -110,7 +114,7 @@ int fu_is_fctf (
 #### fu_fctf_create
 ```c
 sid_t fu_fctf_create (
-    int device_id,
+    int   device_id,
     char *path,
     int (*fct) (
         void *,
@@ -131,11 +135,11 @@ uint32_t fu_fctf_get_addr (
 #### fu_fctf_rw
 ```c
 int fu_fctf_rw (
-    sid_t file_sid,
-    void *buf,
+    sid_t    file_sid,
+    void    *buf,
     uint32_t offset,
     uint32_t size,
-    uint8_t is_read
+    uint8_t  is_read
 );
 ```
 
@@ -149,7 +153,7 @@ int fu_fctf_rw (
 #### fu_sep_path
 ```c
 void fu_sep_path (
-    char *fullpath,
+    char  *fullpath,
     char **parent,
     char **cnt
 );
