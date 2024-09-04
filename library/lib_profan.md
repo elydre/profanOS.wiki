@@ -59,7 +59,7 @@ canonical address+hexadecimal+ASCII format.
 
 ```c
 void profan_print_memory (
-    void *addr,
+    void    *addr,
     uint32_t size
 );
 ```
@@ -136,7 +136,7 @@ usage. Returns NULL on failure.
 
 ```c
 char *open_input_keyboard (
-    int *size,
+    int  *size,
     char *term_path
 );
 ```
@@ -155,7 +155,7 @@ The buffer must be freed after usage. Returns NULL on failure.
 ```c
 char *open_input_serial (
     int *size,
-    int serial_port
+    int  serial_port
 );
 ```
 
@@ -183,9 +183,7 @@ Works only if the program has been loaded with `deluge`, for
 binary files use `c_mem_free_all()` instead.
 
 ```c
-void profan_cleanup (
-    void
-);
+void profan_cleanup (void);
 ```
 
 ## run_ifexist
@@ -196,11 +194,11 @@ process on success (0 if the process was not finished).
 
 ```c
 typedef struct {
-    char *path;
+    char   *path;
 
-    int argc;
-    char **argv;
-    char **envp;
+    int     argc;
+    char  **argv;
+    char  **envp;
 
     uint8_t sleep_mode;
 } runtime_args_t;
