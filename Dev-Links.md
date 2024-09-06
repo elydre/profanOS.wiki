@@ -46,6 +46,9 @@
 
 **libtcc** - Tiny C Compiler library
 -   [libtcc.a](https://github.com/elydre/tinycc-profan/releases/download/latest/libtcc.a)
+-   [libtcc.so](https://github.com/elydre/tinycc-profan/releases/download/latest/libtcc1.so)
+-   [libtcc.h](https://github.com/elydre/tinycc-profan/blob/mob/src/libtcc.h)
+-   [libtcc1.a](https://github.com/elydre/tinycc-profan/releases/download/latest/libtcc1.a) (runtime)
 -   [tcc headers](https://github.com/elydre/tinycc-profan/tree/mob/include)
 
 **libupng** - Small PNG decoding library
