@@ -518,7 +518,6 @@ internal_function_t internal_functions[] = {
     ...
     {NULL, NULL}
 };
-
 ```
 
 # Built-in Elements
@@ -551,30 +550,30 @@ internal_function_t internal_functions[] = {
 
 ## Default Variables
 
-| Name    | Description                            |
-| ------- | -------------------------------------- |
-| version | The version of Olivine                 |
-| profan  | `1` if build for profan, `0` otherwise |
-| path    | The current directory                  |
-| exit    | The exit code of the last command      |
-| spi     | The PID of the the last `.` command    |
-| prompt  | The prompt of the shell                |
+| Name      | Description                            |
+| --------- | -------------------------------------- |
+| `version` | The version of Olivine                 |
+| `profan`  | `1` if build for profan, `0` otherwise |
+| `path`    | The current directory                  |
+| `exit`    | The exit code of the last command      |
+| `spi`     | The PID of the the last `.` command    |
+| `prompt`  | The prompt of the shell                |
 
 # Cross Platform Build
 
-The Olivine source code is available on the [profanOS repository]
-(https://github.com/elydre/profanOS/blob/main/zapps/fatpath/olivine.c).
+The Olivine source code is available on the
+[profanOS repository](https://github.com/elydre/profanOS/blob/main/zapps/fatpath/olivine.c).
 
 At the top of the file we find defined to facilitate the build on different
 platforms.
 
-| Name          | Description                                      |
-| ------------- | ------------------------------------------------ |
-| PROFANBUILD   | enable profan features                           |
-| UNIXBUILD     | enable unix features (recommended for linux)     |
-| USE_READLINE  | readline library for input (recommended)         |
-| BIN_AS_PSEUDO | check for binaries in path                       |
-| USE_ENVVARS   | enable environment variables                     |
+| Name            | Description                                      |
+| --------------- | ------------------------------------------------ |
+| `PROFANBUILD`   | enable profan features                           |
+| `UNIXBUILD`     | enable unix features (recommended for linux)     |
+| `USE_READLINE`  | readline library for input (recommended)         |
+| `BIN_AS_PSEUDO` | check for binaries in path                       |
+| `USE_ENVVARS`   | enable environment variables                     |
 
 To build Olivine on linux, it is recommended to set `PROFANBUILD` to `0` and
 `UNIXBUILD` to `1`. The `USE_READLINE` option is also recommended to use the
