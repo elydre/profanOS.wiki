@@ -842,7 +842,7 @@ void *syscall_scuba_phys(void *virt);
 - `virt`: Virtual address
 - *Returns*: Physical address
 
--- *Updated for generic kernel 1.2.1*
+*Updated for generic kernel 1.2.1*
 
 ------------------------------------------------------------
 
