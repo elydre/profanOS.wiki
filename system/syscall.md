@@ -842,4 +842,7 @@ void *syscall_scuba_phys(void *virt);
 - `virt`: Virtual address
 - *Returns*: Physical address
 
+![Halloween](https://elydre.github.io/img/profan/logo_octobre.png)
+*Happy Halloween profanOS!* by [@louisraverdy](https://github.com/louisraverdy).
+
 *updated for generic kernel 1.2.1*
