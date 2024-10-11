@@ -40,7 +40,7 @@ int userspace_reporter (
 ## assemble_path
 Assemble a path from two parts, adding a '/' between them
 if necessary. The result is a newly allocated string that
-must be freed. If new is an absolute path, old is ignored.
+must be freed. If `new` is an absolute path, `old` is ignored.
 
 ```c
 char *assemble_path (
