@@ -2,6 +2,7 @@
 -   [link.ld](https://github.com/elydre/profanOS/blob/main/tools/link_elf.ld)
 -   [entry.c](https://github.com/elydre/profanOS/blob/main/tools/entry_elf.c)
 -   [build_generic.sh](https://github.com/elydre/libatron/blob/main/build_generic.sh)
+-   [addons.json](https://elydre.github.io/profan/addons.json)
 
 **libc** - Standard C library
 -   [libc.so](https://github.com/elydre/libatron/releases/download/latest/libc.so),
