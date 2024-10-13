@@ -23,6 +23,7 @@ some kernel functions that are securely available to all programs.
   - [System Management](#system-management)
   - [Process Management](#process-management)
   - [Kernel Modules](#kernel-modules)
+  - [Virtual Memory](#virtual-memory)
 
 ## Use System Calls
 ### Usage in Assembly
