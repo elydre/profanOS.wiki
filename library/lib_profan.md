@@ -21,7 +21,7 @@ used to write userland programs.
   - [open_input_keyboard](#open_input_keyboard)
   - [open_input_serial](#open_input_serial)
 - [serial_debug](#serial_debug)
-- [profan_cleanup](#profan_cleanup)
+- [profan_fn_name](#profan_fn_name)
 - [run_ifexist](#run_ifexist)
 
 ## userspace_reporter
@@ -177,14 +177,23 @@ int serial_debug (
 - `...`: The arguments to the format string.
 - *Returns*: The number of characters printed.
 
-## profan_cleanup
-Clean all freeable memory **affter** the program has finished.
-Works only if the program has been loaded with `deluge`, for
-binary files use `c_mem_free_all()` instead.
+## profan_fn_name
+Return the name of a function from a pointer to it. The
+pointer does not have to be the start of the function.
+If `libname` is not NULL, it will be set to the name of
+the library the function is in. The returned string and
+the library name should **not** be freed.
 
 ```c
-void profan_cleanup (void);
+char *profan_fn_name (
+    void *ptr,
+    char **libname
+);
 ```
+
+- `ptr`: A pointer to the function.
+- `libname`: A pointer to a `char *`
+- *Returns*: The name of the function.
 
 ## run_ifexist
 Run a program if it exists. The program will be run in a new
