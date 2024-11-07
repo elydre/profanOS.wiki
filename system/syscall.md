@@ -628,7 +628,8 @@ int syscall_process_create (
 > and increment the argument count.
 
 ### 30: process_fork
-Fork the current process (exactly like the `fork` function).
+Fork the current process (exactly like the `fork` function)
+but don't wake up the child process.
 
 ```c
 int syscall_process_fork (void);
