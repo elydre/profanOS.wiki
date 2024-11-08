@@ -459,7 +459,9 @@ echo !(func2)
 
 The `global` keyword can be used to set a value of a variable globally,
 global variables should always be assigned with `global` keyword, otherwise
-they will be considered as local variables (to avoid collisions)
+they will be considered as local variables (to avoid collisions). If a
+variable is declared as global in a function, it will be accessible from
+all the code.
 
 ```
 FUNC func3
@@ -472,18 +474,19 @@ func3
 echo !var
 ```
 
-If a variable is declared as global and local in the same function, the local
-variable will be used.
+Global variables override local variables, if a variable is declared as global
+and local, the global variable will be used.
 
 ```
 FUNC func4
-    global var 42
-    set var 21
-    echo !var // Will print 21
+    global var 2
+    set var 3
+    echo !var // Will print 3
 END
 
+set var 1
 func4
-echo !var // Will print 42
+echo !var // Will print 3
 ```
 
 # Internal Functions
@@ -602,7 +605,7 @@ It is possible to build Olivine by deactivating `PROFANBUILD` and `UNIXBUILD`
 to have a minimal version of Olivine. Only the programming language will be
 available, without the shell features.
 
-> Only the headers `stdarg.h`, `stdint.h`, `stdlib.h`, `string.h`, `stdio.h`
+> Only the headers `stdarg.h`, `stdlib.h`, `string.h`, `stdio.h`
 > are required to compile Olivine in minimal configuration.
 
 ```sh
