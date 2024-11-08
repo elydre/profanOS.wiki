@@ -253,10 +253,9 @@ allocation to track it and free it later.
 | `1`   | simple alloc  |
 | `2`   | initial block |
 | `3`   | mm struct     |
-| `4`   | process stack |
+| `4`   | scuba page    |
 | `5`   | loaded lib    |
 | `6`   | as kernel     |
-| `7`   | scuba vpage   |
 
 ### 9: mem_free
 Free a memory block allocated by `mem_alloc`.
@@ -268,7 +267,7 @@ int syscall_mem_free (
 ```
 
 - `addr`: Address of the memory block to free
-- *Returns*: **`0` on error, `1` on success**
+- *Returns*: `0` on success, `1` on error
 
 ### 10: mem_free_all
 Free all memory blocks allocated by a process.
@@ -313,19 +312,21 @@ int syscall_mem_info (
 - `arg`: Argument for the information
 - *Returns*: Information
 
-| Mode | Description            |
-|------|------------------------|
-|  `0` | physical memory size   |
-|  `1` | base address           |
-|  `2` | MEM_PARTS size         |
-|  `3` | MEM_PARTS addr         |
-|  `4` | total alloc count      |
-|  `5` | total free count       |
-|  `6` | used memory size       |
-|  `7` | ca count by task `arg` |
-|  `8` | ca size by task `arg`  |
-|  `9` | ca count of type `arg` |
-| `10` | ca size of type `arg`  |
+| Mode | Description                     |
+|------|---------------------------------|
+|  `0` | physical memory size            |
+|  `1` | base address                    |
+|  `2` | MEM_PARTS size                  |
+|  `3` | MEM_PARTS addr                  |
+|  `4` | total alloc count               |
+|  `5` | total free count                |
+|  `6` | used memory size                |
+| `07` | simple alloc count of pid `arg` |
+| `08` | simple alloc size of pid `arg`  |
+| `09` | alloc count of type `arg`       |
+| `10` | alloc size of type `arg`        |
+| `11` | all alloc count of pid `arg`    |
+| `12` | all alloc size of pid `arg`     |
 
 ## Clock and Timer
 
