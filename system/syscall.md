@@ -658,44 +658,55 @@ int syscall_process_sleep (
 > milliseconds.
 
 ### 32: process_wakeup
-Wakeup a sleeping process.
+Wakeup a sleeping process. The process will be scheduled again.
+The `handover` parameter is used to automatically wait for `pid`
+to finish before waking up the current process.
 
 ```c
 int syscall_process_wakeup (
     uint32_t pid
+    int      handover
 );
 ```
 
 - `pid`: Process ID
+- `handover`: Handover the process
 - *Returns*: `0` on success, `1` on error
 
-### 33: process_handover
-Handover a process to another process. Similar to `process_wakeup` +
-`process_sleep` but in one function.
+### 33: process_wait
+Wait for a process to finish. The function will put the current process to
+sleep until the process with the given PID finishes.
 
 ```c
-int syscall_process_handover (
-    uint32_t pid
+int syscall_process_wait (
+    int      pid,
+    uint8_t *retcode
+    int      block
 );
 ```
 
-- `pid`: Process ID
-- *Returns*: `0` on success, `1` on error
+- `pid`: Process ID (-1 to wait for any child)
+- `retcode`: pointer to an u8 to store the return code
+- `block`: Block the current process (similar to `WNOHANG`)
+- *Returns*: Process ID of the finished process
 
-### 34: process_exit
+> [!NOTE]
+> The `sys/wait.h` header is available to use wait functions
+> in a more POSIX way.
+
+### 34: process_kill
 Kill a process and free its memory.
 
 ```c
-int syscall_process_exit (
+int syscall_process_kill (
     uint32_t pid,
     int      retcode,
-    int      show_leaks
 );
 ```
 
 - `pid`: Process ID
 - `retcode`: Return code of the process
-- `show_leaks`: Show memory leaks
+- *Returns*: `1` on error (no return on success)
 
 ### 35: process_pid
 Get the PID of the current process.
@@ -713,11 +724,13 @@ Get information about a process.
 uint32_t syscall_process_info (
     uint32_t pid,
     int      mode
+    void    *ptr
 );
 ```
 
 - `pid`: Process ID
 - `mode`: Information to get
+- `ptr`: Pointer to store the information
 
 | Mode  | Description          |
 |-------|----------------------|
@@ -725,29 +738,32 @@ uint32_t syscall_process_info (
 | `1`   | state                |
 | `2`   | sleep timeout        |
 | `3`   | run time             |
-| `4`   | exit code            |
-| `5`   | name                 |
+| `4`   | name                 |
+| `5`   | stack pointer        |
+| `6`   | comm structure       |
+| `7`   | SET name (in ptr)    |
 
 The following defines are available to get the information:
 
 ```c
-#define PROCESS_INFO_PPID       0
-#define PROCESS_INFO_STATE      1
-#define PROCESS_INFO_SLEEP_TO   2
-#define PROCESS_INFO_RUN_TIME   3
-#define PROCESS_INFO_EXIT_CODE  4
-#define PROCESS_INFO_NAME       5
+#define PROC_INFO_PPID     0
+#define PROC_INFO_STATE    1
+#define PROC_INFO_SLEEP_TO 2
+#define PROC_INFO_RUN_TIME 3
+#define PROC_INFO_NAME     4
+#define PROC_INFO_STACK    5
+#define PROC_INFO_COMM     6
+#define PROC_INFO_SET_NAME 7
 ```
 
 | State | Description          |
 |-------|----------------------|
-| `0`   | running              |
-| `1`   | waiting              |
-| `2`   | time sleep           |
-| `3`   | forever sleep        |
-| `4`   | killed               |
-| `5`   | dead                 |
-| `6`   | idle process (pid 1) |
+| `0`   | free                 |
+| `1`   | zombie               |
+| `2`   | sleeping             |
+| `3`   | in queue             |
+| `4`   | running              |
+| `5`   | idle (pid 1 only)    |
 
 ### 37: process_list_all
 List all the alive processes.

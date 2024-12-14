@@ -1,12 +1,12 @@
 # libtsi
 
-The Terminal based scrollable interface library is a dynamic library to
+The **T**erminal based **s**crollable **i**nterface is a part of `libpf` to
 create a simple interface in the terminal.
 
 ### Related files
 
-- [libtsi](https://github.com/elydre/profanOS/blob/main/zlibs/libtsi)
-- [libtsi.h](https://github.com/elydre/profanOS/blob/main/include/zlibs/profan/libtsi.h)
+- [profan/libtsi.h](https://github.com/elydre/profanOS/blob/main/include/zlibs/profan/libtsi.h)
+- [tsi.c](https://github.com/elydre/profanOS/blob/main/zlibs/libpf/tsi.c)
 
 ### Index
 
@@ -24,13 +24,13 @@ To compile a file with the library with `make disk`, add the following line to
 the file:
 
 ```
-// @LINK SHARED: libtsi
+// @LINK: libpf
 ```
 
-To compile a file with the library in profanOS use `-ltsi`:
+To compile a file with the library in profanOS use `-lpf`:
 
 ```
-tcc -o file file.c -ltsi
+tcc -o file file.c -lpf
 ```
 
 ## The interface
@@ -68,7 +68,7 @@ int tsi_start (
 
 - `title`: The title of the interface.
 - `string`: The data to be displayed on the interface.
-- **Returns**: 0 on success, 1 on failure.
+- *Returns*: 0 on success, 1 on failure.
 
 ### tsi_start_array
 Open a new TSI [interface](#the-interface) with the given title and array of
@@ -86,7 +86,7 @@ int tsi_start_array (
 
 - `title`: The title of the interface.
 - `lines`: The lines of the interface.
-- **Returns**: 0 on success, 1 on failure.
+- *Returns*: 0 on success, 1 on failure.
 
 ## Example
 

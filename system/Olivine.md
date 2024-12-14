@@ -226,9 +226,9 @@ KEYWORD > PSEUDO > FUNCTION > INTERNAL FUNCTION > BINARY
 
 ## Write Special Characters
 
-Defore execution, the characters `'` (quote) and `!` (variable access) will be
-replaced by another character, to actually write `'` or `!` it is possible to
-add a backslash just before.
+Defore execution, the characters `'` (quote), `!` (variable access), `*`
+(wildcard) will be replaced by another character, to actually write
+`'`, `!` or `*` it is possible to add a backslash just before.
 
 ```
 // Will print 'Hello World!'
@@ -236,8 +236,8 @@ echo \'Hello World\!\'
 ```
 
 To transform a character `!` into its representative so that it can be used as access
-to a variable, it is possible to use the `inter` function (same for `'`) which takes
-a string as an argument and returns the string with the characters transformed.
+to a variable, it is possible to use the `inter` function (same for `'` and `*`) which
+takes a string as an argument and returns the string with the characters transformed.
 
 ```
 set var Hi
@@ -273,6 +273,19 @@ last argument, the contents of the pipe will be returned as a string.
 echo arg1 !(echo 2gra | rev |) arg3
 ```
 
+## Wildcards
+
+The `*` character can be used as a wildcard to match multiple files. The
+wildcard will be replaced by the list of files that match the pattern.
+Wildcards can be mixed with other characters to create more complex patterns.
+
+```
+echo *
+cc /path/to/*/*.c
+```
+
+If no file or directory matches the pattern, the wildcard will raise an error.
+
 ## Eval Function
 
 The `eval` internal function can be used to evaluate an expression.
@@ -280,7 +293,7 @@ The `eval` internal function can be used to evaluate an expression.
 Number operators:
 - `+` Addition
 - `-` Substraction
-- `*` Multiplication
+- `x` Multiplication
 - `/` Division
 - `^` Modulo
 - `<` Less than
@@ -291,7 +304,7 @@ Number operators:
 String operators:
 - `+` Concatenation
 - `.` Concatenation (with number)
-- `*` Repeat
+- `x` Repeat
 - `@` Get character
 - `<` String shift (left)
 - `>` String shift (right)
@@ -307,9 +320,9 @@ arguments which are not convertible into integers and which are not operators
 either, must be enclosed in double quotes.
 
 ```
-eval 1 + 2 * ( 3 - 1 )
+eval 1 + 2 x ( 3 - 1 )
 eval 42 = 41 + 1
-eval "Hi" * 3
+eval "Hi" x 3
 eval "Hello" @ 1 = "e"
 eval "!var" = "/path/to/file"
 ```
@@ -537,7 +550,6 @@ internal_function_t internal_functions[] = {
 | `exec`   | `file`         | Executes the file as Olivine code           |
 | `exit`   | `[code]`       | Exits the program with the code             |
 | `export` | `name var`     | Sets the env variable `name` to `var`       |
-| `find`   |`[args]`        | Returns the content of a directory          |
 | `fsize`  | `file`         | Returns the size or `null` if not found     |
 | `global` | `name var`     | Sets the variable `name` to `var` globally  |
 | `inter`  | `str`          | Returns the string with special characters  |
@@ -577,6 +589,9 @@ platforms.
 | `USE_READLINE`  | readline library for input (recommended)         |
 | `BIN_AS_PSEUDO` | check for binaries in path                       |
 | `USE_ENVVARS`   | enable environment variables                     |
+| `ENABLE_DEBUG`  | print function calls in stderr                   |
+| `STOP_ON_ERROR` | stop execution at the first error                |
+| `ENABLE_WILDC`  | enable wildcard expansion                        |
 
 To build Olivine on linux, it is recommended to set `PROFANBUILD` to `0` and
 `UNIXBUILD` to `1`. The `USE_READLINE` option is also recommended to use the
@@ -619,4 +634,4 @@ wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivin
 gcc olivine.c -o olivine
 ```
 
-*Updated for Olivine 1.0 rev 5*
+*Updated for Olivine 1.5 rev 1*

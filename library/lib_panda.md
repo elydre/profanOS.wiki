@@ -70,6 +70,7 @@ Panda supports some ANSI escape codes. The following codes are supported:
 - `\033[3*m` - Set text color (* is the color)
 - `\033[4*m` - Set background (* is the color)
 - `\033[9*m` - Set text bright color (* is the color)
+- `\033[10*m` - Set background bright color (* is the color)
 - `\033[H` - Move cursor to top left
 - `\033[*A` - Move cursor up (* is lines count)
 - `\033[*B` - Move cursor down (* is lines count)
@@ -110,13 +111,16 @@ current one, if the color is `-1`, the current color will be used.
 uint8_t panda_print_string (
     const char *string,
     int         len,
-    int         tmp_color
+    int         tmp_color,
+    uint8_t     default_color
 );
 ```
 
 - `string`: String to print
 - `len`: Length of the string
 - `tmp_color`: Temporary color
+- `default_color`: Color of `\e[0m`
+- *Returns*: The last color used
 
 ### panda_set_start
 Function used at boot to avoid writing over the kernel messages.

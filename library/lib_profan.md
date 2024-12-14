@@ -12,16 +12,20 @@ used to write userland programs.
 
 ### Index
 - [serial_debug](#serial_debug)
-- [profan_print_memory](#profan_print_memory)
+- [profan_fn_name](#profan_fn_name)
+- [profan_print_trace](#profan_print_trace)
+
+- [profan_input](#profan_input)
+- [profan_nimpl](#profan_nimpl)
+- [profan_libc_version](#profan_libc_version)
+
 - [profan_join_path](#profan_join_path)
 - [profan_sep_path](#profan_sep_path)
-- [profan_wait_pid](#profan_wait_pid)
-- [profan_fn_name](#profan_fn_name)
 - [profan_kalloc](#profan_kalloc)
+
 - [userspace_reporter](#userspace_reporter)
 - [profan_kb_load_map](#profan_kb_load_map)
 - [profan_kb_get_char](#profan_kb_get_char)
-- [profan_input](#profan_input)
   - [profan_input_keyboard](#profan_input_keyboard)
   - [profan_input_serial](#profan_input_serial)
 - [run_ifexist](#run_ifexist)
@@ -40,19 +44,72 @@ int serial_debug (
 - `...`: The arguments to the format string.
 - *Returns*: The number of characters printed.
 
-## profan_print_memory
-Print the memory at the given address to stdout with the
-canonical address+hexadecimal+ASCII format.
+## profan_fn_name
+Return the name of a function from a pointer to it. The
+pointer does not have to be the start of the function.
+If `libname` is not NULL, it will be set to the name of
+the library the function is in. The returned string and
+the library name should **not** be freed.
 
 ```c
-void profan_print_memory (
-    void    *addr,
-    uint32_t size
+char *profan_fn_name (
+    void *ptr,
+    char **libname
 );
 ```
 
-- `addr`: The address to start printing from.
-- `size`: The number of bytes to print.
+- `ptr`: A pointer to the function.
+- `libname`: A pointer to a `char *`
+- *Returns*: The name of the function.
+
+## profan_print_trace
+Print a backtrace with the names of the functions and the
+libraries in stderr. The stack trace is limited to 5 lines.
+
+```c
+void profan_print_trace (
+    void
+);
+```
+
+## profan_input
+Call [profan_input_keyboard](#profan_input_keyboard) if the terminal
+is not a serial port, otherwise call [profan_input_serial](#profan_input_serial).
+Returns the input buffer and edits the size pointer to the size of the
+buffer. The buffer must be freed after usage. Returns NULL on failure.
+
+```c
+char *profan_input (
+    int *size
+);
+```
+
+- `size`: A pointer to the size of the buffer.
+- *Returns*: The input buffer **(must be freed)**.
+
+## profan_nimpl
+Print a message to stderr that the function is not implemented
+and abort the program (the abort can be disabled in config file).
+
+```c
+void profan_nimpl (
+    char *func
+);
+```
+
+- `func`: The name of the function.
+
+## profan_libc_version
+Return the version of the libc as a string. The returned string
+should **not** be freed.
+
+```c
+char *profan_libc_version (
+    void
+);
+```
+
+- *Returns*: The version of the libc.
 
 ## profan_join_path
 Assemble a path from two parts, adding a '/' between them
@@ -89,38 +146,6 @@ void profan_sep_path (
 - `fullpath`: The full path to separate.
 - `parent`: A `char *` pointer to store the parent path.
 - `cnt`: A `char *` pointer to store the content path.
-
-## profan_wait_pid
-Wait for a process to exit and return its exit code.
-If the given pid is the current process, it will return
-immediately 0.
-
-```c
-int profan_wait_pid (
-    uint32_t pid
-);
-```
-
-- `pid`: The pid of the process to wait for.
-- *Returns*: The exit code of the process.
-
-## profan_fn_name
-Return the name of a function from a pointer to it. The
-pointer does not have to be the start of the function.
-If `libname` is not NULL, it will be set to the name of
-the library the function is in. The returned string and
-the library name should **not** be freed.
-
-```c
-char *profan_fn_name (
-    void *ptr,
-    char **libname
-);
-```
-
-- `ptr`: A pointer to the function.
-- `libname`: A pointer to a `char *`
-- *Returns*: The name of the function.
 
 ## profan_kalloc
 
@@ -196,20 +221,6 @@ char profan_kb_get_char (
 - `shift`: The shift state of the keyboard.
 - *Returns*: The corresponding character.
 
-## profan_input
-Call [profan_input_keyboard](#profan_input_keyboard) if the terminal
-is not a serial port, otherwise call [profan_input_serial](#profan_input_serial).
-Returns the input buffer and edits the size pointer to the size of the
-buffer. The buffer must be freed after usage. Returns NULL on failure.
-
-```c
-char *profan_input (
-    int *size
-);
-```
-
-- `size`: A pointer to the size of the buffer.
-- *Returns*: The input buffer **(must be freed)**.
 
 #### profan_input_keyboard
 Wait for a key to be pressed, resolve it to a character
