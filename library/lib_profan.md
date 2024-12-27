@@ -21,6 +21,8 @@ used to write userland programs.
 
 - [profan_join_path](#profan_join_path)
 - [profan_sep_path](#profan_sep_path)
+- [profan_resolve_path](#profan_resolve_path)
+
 - [profan_kalloc](#profan_kalloc)
 
 - [userspace_reporter](#userspace_reporter)
@@ -147,8 +149,20 @@ void profan_sep_path (
 - `parent`: A `char *` pointer to store the parent path.
 - `cnt`: A `char *` pointer to store the content path.
 
-## profan_kalloc
+## profan_resolve_path
+Resolve a path (absolute or relative) to a sector id. The
+function will a SID_NULL if the path is invalid or not found.
 
+```c
+uint32_t profan_resolve_path (
+    const char *path
+);
+```
+
+- `path`: The path to resolve.
+- *Returns*: The sector id of the path.
+
+## profan_kalloc
 Use the kernel allocator to allocate or free memory. The
 `as_kernel` flag is used to determine if the memory should
 be free when the process exits. Check the unix man page for
