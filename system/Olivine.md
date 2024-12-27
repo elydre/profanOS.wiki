@@ -555,10 +555,10 @@ internal_function_t internal_functions[] = {
 | `inter`  | `str`          | Returns the string with special characters  |
 | `print`  | `...`          | Prints the arguments withouth separators    |
 | `pseudo` | `name val`     | Creates a pseudo                            |
-| `name`   | `path`         | Returns the name of a file / directory      |
 | `range`  | `[start] end`  | Returns a list of numbers                   |
 | `rep`    | `str ic [oc]`  | Replaces characters in a string             |
 | `set`    | `name var`     | Sets the variable `name` to `var`           |
+| `split`  | `str [sep] [n]`| Splits a string into a list of strings      |
 | `sprintf`| `fmt [...]`    | Returns a formatted string                  |
 | `strlen` | `str`          | Returns the length of a string              |
 | `ticks`  |                | Returns the ms since the OS boot            |
@@ -634,4 +634,4 @@ wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivin
 gcc olivine.c -o olivine
 ```
 
-*Updated for Olivine 1.5 rev 1*
+*Updated for Olivine 1.5 rev 6*
