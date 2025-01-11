@@ -36,6 +36,10 @@
     [libpm.a](https://github.com/elydre/libatron/releases/download/latest/libpm.a)
 -   [math.h](https://github.com/elydre/profanOS/tree/main/include/zlibs/profan/math.h)
 
+**libpython** - Python 3.11.11 interpreter
+-   [libpython3.11.a](https://github.com/elydre/libatron/releases/download/latest/libpython3.11.a)
+-   [headers](https://github.com/elydre/libatron/releases/download/latest/python-include.tar.gz)
+
 **libschrift** - Font rendering library
 -   [libschrift.so](https://github.com/elydre/libatron/releases/download/latest/libschrift.so),
     [libschrift.a](https://github.com/elydre/libatron/releases/download/latest/libschrift.a)
@@ -51,6 +55,7 @@
 -   [libtcc.h](https://github.com/elydre/tinycc-profan/blob/mob/src/libtcc.h)
 -   [libtcc1.a](https://github.com/elydre/tinycc-profan/releases/download/latest/libtcc1.a) (runtime)
 -   [tcc headers](https://github.com/elydre/tinycc-profan/tree/mob/include)
+-   [tcc objects](https://github.com/elydre/tinycc-profan/releases/download/latest/tccobjs.tar.gz)
 
 **libupng** - Small PNG decoding library
 -   [libupng.so](https://github.com/elydre/libatron/releases/download/latest/libupng.so),
