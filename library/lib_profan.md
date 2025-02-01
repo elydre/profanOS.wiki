@@ -7,7 +7,7 @@ used to write userland programs.
 ### Related files
 
 - [mod/profan.c](https://github.com/elydre/profanOS/blob/main/zlibs/mod/profan.c)
-- [libc/extra.c](https://github.com/elydre/profanOS/blob/main/zlibs/libc/extra.c)
+- [libc/profan.c](https://github.com/elydre/profanOS/blob/main/zlibs/libc/profan.c)
 - [profan.h](https://github.com/elydre/profanOS/blob/main/include/zlibs/profan.h)
 
 ### Index
@@ -19,9 +19,10 @@ used to write userland programs.
 - [profan_nimpl](#profan_nimpl)
 - [profan_libc_version](#profan_libc_version)
 
-- [profan_join_path](#profan_join_path)
-- [profan_sep_path](#profan_sep_path)
-- [profan_resolve_path](#profan_resolve_path)
+- [profan_path_join](#profan_path_join)
+- [profan_path_sep](#profan_path_sep)
+- [profan_path_path](#profan_path_path)
+- [profan_path_resolve](#profan_path_resolve)
 
 - [profan_kalloc](#profan_kalloc)
 
@@ -101,6 +102,13 @@ void profan_nimpl (
 
 - `func`: The name of the function.
 
+This macro can be used to call the function with the name of the
+current function.
+
+```c
+#define PROFAN_FNI profan_nimpl(__FUNCTION__)
+```
+
 ## profan_libc_version
 Return the version of the libc as a string. The returned string
 should **not** be freed.
@@ -113,13 +121,13 @@ char *profan_libc_version (
 
 - *Returns*: The version of the libc.
 
-## profan_join_path
+## profan_path_join
 Assemble a path from two parts, adding a '/' between them
 if necessary. The result is a newly allocated string that
 must be freed. If `new` is an absolute path, `old` is ignored.
 
 ```c
-char *profan_join_path (
+char *profan_path_join (
     char *old,
     char *new
 );
@@ -129,7 +137,7 @@ char *profan_join_path (
 - `new`: The second part of the path.
 - *Returns*: The assembled path **(must be freed)**.
 
-## profan_sep_path
+## profan_path_sep
 Separate a full path into a parent path and a content path.
 The parent is the path to the directory containing the content,
 and the content is the base name of the file or directory.
@@ -138,7 +146,7 @@ This function does not check if the path is valid / exists.
 they must be freed after usage.
 
 ```c
-void profan_sep_path (
+void profan_path_sep (
     const char *fullpath,
     char **parent,
     char **cnt
@@ -149,12 +157,34 @@ void profan_sep_path (
 - `parent`: A `char *` pointer to store the parent path.
 - `cnt`: A `char *` pointer to store the content path.
 
-## profan_resolve_path
+## profan_path_path
+Resolve a executable name to a full path from the PATH
+environment variable. The function will return NULL if the
+executable is not found. If `allow_path` is set to 1, the
+function accepts paths (absolute or relative).
+
+```c
+char *profan_path_path (
+    const char *exec,
+    int allow_path
+);
+```
+
+- `exec`: The executable name.
+- `allow_path`: A flag to allow paths.
+- *Returns*: The full path to the executable **(must be freed)**.
+
+> [!NOTE]
+> The resolution and tolerant on the extensions `ls` can be
+> resolved to `/bin/cmd/ls.elf` or `/bin/cmd/ls.sh` if the
+> file exists.
+
+## profan_path_resolve
 Resolve a path (absolute or relative) to a sector id. The
 function will a SID_NULL if the path is invalid or not found.
 
 ```c
-uint32_t profan_resolve_path (
+uint32_t profan_path_resolve (
     const char *path
 );
 ```
@@ -282,6 +312,7 @@ process on success (0 if the process was not finished).
 ```c
 typedef struct {
     char   *path;
+    char   *wd;
 
     int     argc;
     char  **argv;
@@ -298,6 +329,7 @@ int run_ifexist_full (
 
 - `args`: The arguments to run the program with.
   - `path`: The path to the program.
+  - `wd`:   The working directory.
   - `argc`: The number of arguments.
   - `argv`: The list of arguments.
   - `envp`: The list of environment variables.
@@ -306,7 +338,8 @@ int run_ifexist_full (
 - *Returns*: The exit code of the process on success, -1 on failure.
 
 > [!NOTE]
-> `argv` must start with the name of the program but must not
+> - `wd` can be NULL to let the current `PWD`.
+> - `argv` must start with the name of the program but must not
 > necessarily end with a NULL pointer but `envp` must end with
 > a NULL pointer!
 
@@ -321,16 +354,17 @@ Supported magical numbers:
 | ------------------ | -------- | --------------------------- |
 | `0x7F 'E' 'L' 'F'` | ELF file | The program is an ELF file. |
 | `'#' '!' '/'`      | Shebang  | standard shebang            |
-| `0x55 0x89 0xE5`   | x86      | x86 machine code            |
 
-Elf files will be run with `deluge` dynamical linker, Machine code
-should have a entry point at `0xB0000000`.
-
-```c
-#define run_ifexist(path, argc, argv) \
-        run_ifexist_full((runtime_args_t){path, \
-        argc, argv, get_environ_ptr(), 1}, NULL)
-```
+If the file format is not recognized, `DEFRUN` environment variable
+will be used to run the program. If `DEFRUN` is not set, the program
+will be run in the current process.
 
 This macro can be used instead of the full function to run a
 program in the background and wait for it to finish.
+
+```c
+#define run_ifexist(path, argc, argv)             \
+        run_ifexist_full((runtime_args_t)         \
+            {path, NULL, argc, argv, environ, 1}, \
+        NULL)
+```
