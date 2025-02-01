@@ -19,10 +19,12 @@ olivine [options] [file] [arg1 arg2 ...]
 ### Options
 
 - `-c` execute argument as code line
+- `-d` show debug during execution
 - `-i` start a shell after executing
 - `-h` show this help message and exit
 - `-n` don't execute the init program
 - `-p` show file with syntax highlighting
+- `-s` stop at the first error
 - `-v` display program's version number
 
 Without any arguments, Olivine will start in interactive mode.
@@ -212,7 +214,7 @@ exec /path/to/file.olv arg1 arg2
 ```
 
 > **Note:** The `.` will have to same effect as `exec` if the file ends with
-> the `.olv` extension and contains `//olivine:exec` at the beginning of the
+> the `.olv` extension and contains `// olivine:exec` at the beginning of the
 > first line.
 
 ## Features Priority
@@ -634,4 +636,4 @@ wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivin
 gcc olivine.c -o olivine
 ```
 
-*Updated for Olivine 1.5 rev 6*
+*Updated for Olivine 1.6 rev 1*
