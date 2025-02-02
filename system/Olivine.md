@@ -542,28 +542,28 @@ internal_function_t internal_functions[] = {
 
 ## Internal Functions
 
-| Name     | Arguments      | Description                                 |
-| -------- | -------------- | ------------------------------------------- |
-| `.`      |`file [args]`   | Executes the binary file                    |
-| `cd`     | `dir`          | Changes the current directory               |
-| `debug`  | `[arg]`        | Prints all variables, pseudos and functions |
-| `del`    | `name [arg]`   | Deletes variables, pseudos or functions     |
-| `eval`   | `...`          | Evaluates an expression                     |
-| `exec`   | `file`         | Executes the file as Olivine code           |
-| `exit`   | `[code]`       | Exits the program with the code             |
-| `export` | `name var`     | Sets the env variable `name` to `var`       |
-| `fsize`  | `file`         | Returns the size or `null` if not found     |
-| `global` | `name var`     | Sets the variable `name` to `var` globally  |
-| `inter`  | `str`          | Returns the string with special characters  |
-| `print`  | `...`          | Prints the arguments withouth separators    |
-| `pseudo` | `name val`     | Creates a pseudo                            |
-| `range`  | `[start] end`  | Returns a list of numbers                   |
-| `rep`    | `str ic [oc]`  | Replaces characters in a string             |
-| `set`    | `name var`     | Sets the variable `name` to `var`           |
-| `split`  | `str [sep] [n]`| Splits a string into a list of strings      |
-| `sprintf`| `fmt [...]`    | Returns a formatted string                  |
-| `strlen` | `str`          | Returns the length of a string              |
-| `ticks`  |                | Returns the ms since the OS boot            |
+| Name     | Arguments       | Description                                 |
+| -------- | --------------- | ------------------------------------------- |
+| `.`      | `file [args]`   | Executes the binary file                    |
+| `cd`     | `dir`           | Changes the current directory               |
+| `debug`  | `[arg]`         | Prints all variables, pseudos and functions |
+| `del`    | `name [arg]`    | Deletes variables, pseudos or functions     |
+| `eval`   | `...`           | Evaluates an expression                     |
+| `exec`   | `file`          | Executes the file as Olivine code           |
+| `exit`   | `[code]`        | Exits the program with the code             |
+| `export` | `name var`      | Sets the env variable `name` to `var`       |
+| `fsize`  | `file`          | Returns the size or `null` if not found     |
+| `global` | `name var`      | Sets the variable `name` to `var` globally  |
+| `inter`  | `str`           | Returns the string with special characters  |
+| `print`  | `...`           | Prints the arguments withouth separators    |
+| `pseudo` | `name val`      | Creates a pseudo                            |
+| `range`  | `[start] end`   | Returns a list of numbers                   |
+| `rep`    | `str ic [oc]`   | Replaces characters in a string             |
+| `set`    | `name var`      | Sets the variable `name` to `var`           |
+| `split`  | `str [sep] [n]` | Splits a string into a list of strings      |
+| `sprintf`| `fmt [...]`     | Returns a formatted string                  |
+| `strlen` | `str`           | Returns the length of a string              |
+| `ticks`  |                 | Returns the ms since the OS boot            |
 
 ## Default Variables
 
@@ -584,20 +584,17 @@ The Olivine source code is available on the
 At the top of the file we find defined to facilitate the build on different
 platforms.
 
-| Name            | Description                                      |
-| --------------- | ------------------------------------------------ |
-| `PROFANBUILD`   | enable profan features                           |
-| `UNIXBUILD`     | enable unix features (recommended for linux)     |
-| `USE_READLINE`  | readline library for input (recommended)         |
-| `BIN_AS_PSEUDO` | check for binaries in path                       |
-| `USE_ENVVARS`   | enable environment variables                     |
-| `ENABLE_DEBUG`  | print function calls in stderr                   |
-| `STOP_ON_ERROR` | stop execution at the first error                |
-| `ENABLE_WILDC`  | enable wildcard expansion                        |
+| Name            | Description                                       |
+| --------------- | ------------------------------------------------- |
+| `BUILD_TARGET`  | `0` for automatic, `1` for minimal, `2` for unix  |
+| `USE_READLINE`  | readline library for input (recommended for unix) |
+| `BIN_AS_PSEUDO` | use path binaries as function names               |
+| `USE_ENVVARS`   | enable variables search in environment            |
+| `ENABLE_WILDC`  | enable wildcard expansion                         |
 
-To build Olivine on linux, it is recommended to set `PROFANBUILD` to `0` and
-`UNIXBUILD` to `1`. The `USE_READLINE` option is also recommended to use the
-readline library for input.
+> **Note:** If `BUILD_TARGET` is set to `0`, The compiler defines (like
+> `__linux__`, `__unix__`, `__profanOS__`) will be used to determine the
+> target platform.
 
 ## Build on Linux
 
@@ -608,9 +605,8 @@ sudo apt-get install libreadline-dev
 # Download the olivine source code
 wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivine.c
 
-# Compile olivine (Use -DolvUnix to enable unix features)
-# The -O3 option is recommended for better performance
-gcc -DolvUnix olivine.c -O3 -lreadline -o olivine
+# `olvUnix` enables readline without editing the source code
+gcc -DolvUnix -O3 -o olivine olivine.c
 
 # [optional] Move the olivine binary to /usr/bin
 sudo mv olivine /usr/bin
@@ -618,22 +614,26 @@ sudo mv olivine /usr/bin
 
 ## Build with minimal features
 
-It is possible to build Olivine by deactivating `PROFANBUILD` and `UNIXBUILD`
-to have a minimal version of Olivine. Only the programming language will be
-available, without the shell features.
+It is possible to build Olivine with minimal features to reduce the size of
+the binary and the number of dependencies. Only the programming language will be
+available, without the shell features. The `BUILD_TARGET` variable must be set
+to `1` at the beginning of the file.
 
-> Only the headers `stdarg.h`, `stdlib.h`, `string.h`, `stdio.h`
-> are required to compile Olivine in minimal configuration.
+> **Note:** If minimal build is used, the `USE_READLINE` and `BIN_AS_PSEUDO`
+> variables will be ignored.
+
+Only `stdarg.h`, `stdlib.h`, `string.h`, `stdio.h` headers are required, this
+makes olivine easy to compile even on non-unix/minimalist systems.
 
 ```sh
 # Download the olivine source code
 wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/fatpath/olivine.c
 
-# Edit the olivine.c file and set PROFANBUILD and UNIXBUILD to 0
+# Edit the olivine.c file and set BUILD_TARGET to 1
 # vim olivine.c / nano olivine.c / code olivine.c
 
 # Compile olivine
 gcc olivine.c -o olivine
 ```
 
-*Updated for Olivine 1.6 rev 1*
+*Updated for Olivine 1.7 rev 0*
