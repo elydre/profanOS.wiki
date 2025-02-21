@@ -1,8 +1,13 @@
 **tools** - Tools for compiling projects
 -   [link.ld](https://github.com/elydre/profanOS/blob/main/tools/link_elf.ld)
 -   [entry.c](https://github.com/elydre/profanOS/blob/main/tools/entry_elf.c)
--   [build_generic.sh](https://github.com/elydre/libatron/blob/main/build_generic.sh)
 -   [addons.json](https://elydre.github.io/profan/addons.json)
+
+**libarchive** - BSD Archive library
+-   [libarchive.so](https://github.com/elydre/libatron/releases/download/latest/libarchive.so),
+    [libarchive.a](https://github.com/elydre/libatron/releases/download/latest/libarchive.a)
+-   [libarchive_fe.a](https://github.com/elydre/libatron/releases/download/latest/libarchive_fe.a)
+-   [archive.h](https://raw.githubusercontent.com/elydre/libatron/refs/heads/main/rsc/libarchive/archive.h)
 
 **libc** - Standard C library
 -   [libc.so](https://github.com/elydre/libatron/releases/download/latest/libc.so),
