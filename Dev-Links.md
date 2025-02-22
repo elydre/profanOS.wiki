@@ -62,10 +62,10 @@
 -   [tcc headers](https://github.com/elydre/tinycc-profan/tree/mob/include)
 -   [tcc objects](https://github.com/elydre/tinycc-profan/releases/download/latest/tccobjs.tar.gz)
 
-**libupng** - Small PNG decoding library
--   [libupng.so](https://github.com/elydre/libatron/releases/download/latest/libupng.so),
-    [libupng.a](https://github.com/elydre/libatron/releases/download/latest/libupng.a)
--   [upng.h](https://github.com/elydre/libatron/blob/main/_headers/libupng/upng.h)
+**libpng** - Small PNG decoding library
+-   [libpng16.so](https://github.com/elydre/libatron/releases/download/latest/libpng16.so),
+    [libpng16.a](https://github.com/elydre/libatron/releases/download/latest/libpng16.a)
+-   [png headers](https://github.com/elydre/libatron/releases/download/latest/libpng_headers.tar.gz)
 
 **libvgui** - profanOS graphics library
 -   [libvgui.so](https://github.com/elydre/libatron/releases/download/latest/libvgui.so),
