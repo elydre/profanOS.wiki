@@ -3,7 +3,7 @@ program that displays "Hi profanOS!" on the screen.
 
 For reasons of simplicity we will note `LINUX$` the host shell
 prompt which allows you to compile profanOS and `PROFAN>`
-the [Olivine](olivine) shell of profanOS.
+the shell of profanOS ([Olivine](olivine) by default).
 
 ## Index
 
@@ -19,7 +19,7 @@ the program and we will only execute it in profan.
 ## Writing the program
 
 All file in directory `zapps/` are compiled when the disk image
-is created. So we will create a file `zapps/cmd/hi.c` and write
+is created. So we will create a file `zapps/c/hi.c` and write
 the following code with your favorite text editor:
 
 ```c
@@ -43,12 +43,12 @@ LINUX$ make run
 
 ## Running the program
 
-During disk creation, the program was compiled in `/bin/cmd` we
+During disk creation, the program was compiled in `/bin/c/` we
 can run it manually or just write its name (See [Olivine](Olivine)).
 
 ```bash
 # Full path
-PROFAN> . /bin/cmd/hi.elf
+PROFAN> . /bin/c/hi.elf
 
 # Using the env:PATH
 PROFAN> hi
@@ -82,7 +82,7 @@ but you can easily retrieve them.
 ```bash
 # We can use the gui addons manager and scroll
 # down to select tcc and download it.
-LINUX$ make gaddons
+LINUX$ make addons
 
 # -- OR -- cli way
 LINUX$ python3 tools/addons.py tcc
@@ -133,7 +133,7 @@ directly in profanOS.
 
 ```bash
 # Select tcc in the gui addons manager
-LINUX$ make gaddons
+LINUX$ make addons
 
 # Build disk and start profanOS vm
 LINUX$ make disk run
@@ -142,8 +142,8 @@ LINUX$ make disk run
 ## Writing the program
 
 In profanOS you can use the `rim` text editor with syntax highlighting
-to write or edit code. To save the file press `Ctrl` and to exit press
-`Esc` (it's simpler than in vim 🥲)
+to write or edit code. To save the file press `Ctrl` + `s` and to exit
+press `Esc` (it's simpler than in vim 🥲)
 
 ```bash
 # Go to the user directory
@@ -198,7 +198,7 @@ in profanOS. The choice of method depends on your preferences and
 the size of the program you want to write.
 
 Interpreters for other languages are also available in the addons
-menu such as lua and sulfur 😊
+menu such as python, perl or lua 😊
 
 # See also
 
