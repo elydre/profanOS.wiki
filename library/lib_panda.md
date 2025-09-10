@@ -16,12 +16,13 @@ using the panda library.
   - [Font](#font)
   - [ANSI support](#ansi-support)
 - [Functions](#functions)
-  - [panda_set_char](#panda_set_char)
+  - [panda_print_char](#panda_print_char)
+  - [panda_print_raw](#panda_print_raw)
   - [panda_print_string](#panda_print_string)
   - [panda_set_start](#panda_set_start)
+  - [panda_get_size](#panda_get_size)
   - [panda_get_cursor](#panda_get_cursor)
   - [panda_draw_cursor](#panda_draw_cursor)
-  - [panda_get_size](#panda_get_size)
   - [panda_change_font](#panda_change_font)
   - [panda_screen_backup](#panda_screen_backup)
   - [panda_screen_restore](#panda_screen_restore)
@@ -65,29 +66,38 @@ If the font has more than 256 characters, the other characters will be ignored.
 
 Panda supports some ANSI escape codes. The following codes are supported:
 
-- `\033[2J` - Clear screen
-- `\033[0m` - Reset color
-- `\033[3*m` - Set text color (* is the color)
-- `\033[4*m` - Set background (* is the color)
-- `\033[9*m` - Set text bright color (* is the color)
-- `\033[10*m` - Set background bright color (* is the color)
-- `\033[H` - Move cursor to top left
-- `\033[*A` - Move cursor up (* is lines count)
-- `\033[*B` - Move cursor down (* is lines count)
-- `\033[*C` - Move cursor right (* is columns count)
-- `\033[*D` - Move cursor left (* is columns count)
-- `\033[?25l` - Hide cursor
-- `\033[?25h` - Show cursor
-- `\033[s` - Save cursor position
-- `\033[u` - Restore cursor position
+- `\e[2J` - Clear screen
+- `\e[0m` - Reset color
+- `\e[1m` - Set text bold (bright), (`\e[22m` to disable)
+- `\e[4m` - Set text underline (`\e[24m` to disable)
+- `\e[3*m` - Set text color (* is the color)
+- `\e[4*m` - Set background (* is the color)
+- `\e[9*m` - Set text bright color (* is the color)
+- `\e[10*m` - Set background bright color (* is the color)
+- `\e[H` - Move cursor to top left
+- `\e[*A` - Move cursor up (* is lines count)
+- `\e[*B` - Move cursor down (* is lines count)
+- `\e[*C` - Move cursor right (* is columns count)
+- `\e[*D` - Move cursor left (* is columns count)
+- `\e[*;*H` - Move cursor to line * and column *
+- `\e[J` - Clear screen from cursor to end
+- `\e[1J` - Clear screen from start to cursor
+- `\e[2J` - Clear entire screen
+- `\e[K` - Clear line from cursor to end
+- `\e[1K` - Clear line from start to cursor
+- `\e[2K` - Clear entire line
+- `\e[?25l` - Hide cursor
+- `\e[?25h` - Show cursor
+- `\e[s` - Save cursor position
+- `\e[u` - Restore cursor position
 
 ## Functions
 
-### panda_set_char
+### panda_print_char
 Set a character at a specific position on the screen,
 
 ```c
-void panda_set_char (
+void panda_print_char (
     uint32_t x,
     uint32_t y,
     uint8_t  c,
@@ -99,6 +109,40 @@ void panda_set_char (
 - `y`: Y position
 - `c`: Character
 - `color`: Color
+
+> [!NOTE]
+> For large character amounts, or frequent refreshes,
+> it is recommended to use [panda_print_raw](#panda_print_raw)
+> to update the entire screen at once for better performance.
+
+### panda_print_raw
+Displays the characters in the buffer on the screen, starting from the top
+left, by horizontal line. If the given buffer is too small to fill the entire
+screen, the end of the screen will remain unchanged.
+
+```c
+typedef struct {
+    uint16_t color;
+    char   content;
+} panda_char_t;
+
+
+void panda_print_raw(
+    panda_char_t *buffer,
+    uint32_t length
+);
+```
+
+- `buffer`: Buffer containing the characters to display
+- `length`: Length of the buffer in characters    
+
+> [!NOTE]
+> The buffer must contain `width * height` characters to fill the entire screen.
+> You can get the screen size with [panda_get_size](#panda_get_size).
+
+> [!NOTE]
+> The cursor position is not changed by this function, but it can be erased if
+> a character is printed at the cursor position.
 
 ### panda_print_string
 Print a string at the current cursor position with ansi support.
@@ -134,6 +178,19 @@ void panda_set_start (
 
 - `kernel_cursor`: Cursor position
 
+### panda_get_size
+Get the screen size or set to zero if panda is not initialized.
+
+```c
+void panda_get_size (
+    uint32_t *x,
+    uint32_t *y
+);
+```
+
+- `x`: Pointer to the x size
+- `y`: Pointer to the y size
+
 ### panda_get_cursor
 Save the current cursor position in tow variables.
 
@@ -148,7 +205,7 @@ void panda_get_cursor(
 - `y`: Pointer to the y position
 
 ### panda_draw_cursor
-Draw the cursor at given position.
+Draw the cursor at given position, the old cursor will be erased.
 
 ```c
 void panda_draw_cursor (
@@ -159,19 +216,6 @@ void panda_draw_cursor (
 
 - `x`: X position
 - `y`: Y position
-
-### panda_get_size
-Get the screen size or set to zero if panda is not initialized.
-
-```c
-void panda_get_size (
-    uint32_t *x,
-    uint32_t *y
-);
-```
-
-- `x`: Pointer to the x size
-- `y`: Pointer to the y size
 
 ### panda_change_font
 Change the font of the terminal.
