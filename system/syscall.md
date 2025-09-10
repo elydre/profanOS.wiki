@@ -18,8 +18,8 @@ some kernel functions that are securely available to all programs.
   - [Kernel Memory Allocation](#kernel-memory-allocation)
   - [Clock and Timer](#clock-and-timer)
   - [Console and Display](#console-and-display)
-  - [Serial I/O](#serial-io)
-  - [Keyboard and Mouse](#keyboard-and-mouse)
+  - [AFFT I/O](#afft-io)
+  - [Keyboard](#keyboard)
   - [System Management](#system-management)
   - [Process Management](#process-management)
   - [Kernel Modules](#kernel-modules)
@@ -49,17 +49,13 @@ system calls as functions.
 
 ```c
 #include <profan/syscall.h>
-#include <string.h>
 #include <stdio.h>
 
 int main(void) {
-    char *msg = "Hello, World!\n";
-    uint32_t len = strlen(msg);
-
     // call the syscall
-    int ret = syscall_serial_write(SERIAL_PORT_A, msg, len);
+    int ret = syscall_process_pid();
 
-    printf("Serial write returned: %d\n", ret);
+    printf("Current PID: %d\n", ret);
 
     return 0;
 }
@@ -96,8 +92,7 @@ callable in assembler with their ID...
 ## File System
 
 > [!NOTE]
-> File system syscalls are really low-level, you should probably use the
-> [filesys](lib_filesys) kernel module or a part of libC instead.
+> File system syscalls are really low-level, you should probably use the libC instead.
 
 ### 0: fs_get_default
 Returns a pointer to the default file system structure.
@@ -112,7 +107,6 @@ Reads data from a container. Reading is static, you have to use the offset (not 
 
 ```c
 int syscall_fs_read (
-    filesys_t *fs,
     uint32_t   sid,
     void      *buf,
     uint32_t   offset,
@@ -120,7 +114,6 @@ int syscall_fs_read (
 );
 ```
 
-- `fs`: File system pointer (`NULL` for default)
 - `sid`: Container sector ID
 - `buf`: Buffer to store the data
 - `offset`: Offset to start reading
@@ -132,7 +125,6 @@ Writes data to a container. Writing is static, you have to use the offset (not l
 
 ```c
 int syscall_fs_write (
-    filesys_t *fs,
     uint32_t   sid,
     void      *buf,
     uint32_t   offset,
@@ -140,7 +132,6 @@ int syscall_fs_write (
 );
 ```
 
-- `fs`: File system pointer (`NULL` for default)
 - `sid`: Container sector ID
 - `buf`: Buffer to write
 - `offset`: Offset to start writing
@@ -152,13 +143,11 @@ Sets the size of a container. And cuts the data if the size is smaller.
 
 ```c
 int syscall_fs_set_size (
-    filesys_t *fs,
     uint32_t   sid,
     uint32_t   size
 );
 ```
 
-- `fs`: File system pointer (`NULL` for default)
 - `sid`: Container sector ID
 - `size`: New size of the container
 - *Returns*: `0` on success, `1` on error.
@@ -168,12 +157,10 @@ Returns the size of a container.
 
 ```c
 uint32_t syscall_fs_get_size (
-    filesys_t *fs,
     uint32_t   sid
 );
 ```
 
-- `fs`: File system pointer (`NULL` for default)
 - `sid`: Container sector ID
 - *Returns*: Size of the container
 
@@ -182,12 +169,10 @@ Deletes a container and all its data.
 
 ```c
 int syscall_fs_delete (
-    filesys_t *fs,
     uint32_t   sid
 );
 ```
 
-- `fs`: File system pointer (`NULL` for default)
 - `sid`: Container sector ID
 - *Returns*: `0` on success, `1` on error.
 
@@ -196,13 +181,11 @@ Initializes a new container.
 
 ```c
 uint32_t syscall_fs_init (
-    filesys_t *fs,
     uint32_t   device_id,
     char      *meta
 );
 ```
 
-- `fs`: File system pointer (`NULL` for default)
 - `device_id`: ID of the device to use
 - `meta`: Metadata of the container
 - *Returns*: Sector ID of the new container
@@ -212,13 +195,11 @@ Get or set the metadata of a container.
 
 ```c
 char *syscall_fs_meta (
-    filesys_t *fs,
     uint32_t   sid,
     char      *meta
 );
 ```
 
-- `fs`: File system pointer (`NULL` for default)
 - `sid`: Container sector ID
 - `meta`: Metadata to set (`NULL` to get)
 - *Returns*: Metadata of the container (`NULL` on error)
@@ -226,43 +207,46 @@ char *syscall_fs_meta (
 ## Kernel Memory Allocation
 
 > [!NOTE]
-> The libC functions provide a more user-friendly way to allocate memory.
+> The libC functions provide a more user-friendly and efficient way
+to allocate memory.
 
 ### 8: mem_alloc
 Use kernel memory allocation to allocate memory.
 
 ```c
-uint32_t syscall_mem_alloc (
+void *syscall_mem_alloc (
     uint32_t size,
-    uint32_t align,
-    int     state
+    int      state,
+    uint32_t align
 );
 ```
 
 - `size`: Size of the memory to allocate
-- `align`: Alignment of the memory
 - `state`: Type of allocation
+- `align`: Alignment of the memory
 - *Returns*: Address of the allocated memory
 
 State as no impact on the allocation, it is just a way to categorize the memory
-allocation to track it and free it later.
+allocation to track it and free it later. It is advisable to use only the
+`1` and `2` states for allocations in user programs.
 
-| State | Description   |
-| ----- | ------------- |
-| `0`   | free          |
-| `1`   | simple alloc  |
-| `2`   | initial block |
-| `3`   | mm struct     |
-| `4`   | scuba page    |
-| `5`   | loaded lib    |
-| `6`   | as kernel     |
+| State | Description    |
+| ----- | -------------- |
+| `0`   | free block     |
+| `1`   | simple alloc   |
+| `2`   | kernel alloc   |
+| `3`   | scuba page     |
+| `4`   | module loader  |
+| `5`   | runtime args   |
+| `6`   | memory manager |
+| `7`   | initial alloc  |
 
 ### 9: mem_free
 Free a memory block allocated by `mem_alloc`.
 
 ```c
 int syscall_mem_free (
-    uint32_t addr
+    void *addr
 );
 ```
 
@@ -279,24 +263,28 @@ Free all memory blocks allocated by a process.
 
 ```c
 int syscall_mem_free_all (
-    int pid
+    int pid,
+    int state
 );
 ```
 
 - `pid`: Process ID
+- `state`: State of the memory blocks to free or `0` to free all states
 - *Returns*: number of freed blocks
 
-### 11: mem_get_alloc_size
-Get the size of an allocated memory block.
+### 11: mem_fetch
+Get the size of an allocated memory block or change its pid.
 
 ```c
-uint32_t syscall_mem_get_alloc_size (
-    uint32_t addr
+uint32_t syscall_mem_fetch (
+    void *addr,
+    int   arg
 );
 ```
 
 - `addr`: Address of the memory block
-- *Returns*: Size of the memory block
+- `arg`: New pid or `0` to get the size
+- *Returns*: Size or `-1` on error
 
 ### 12: mem_info
 Get information about memory and memory allocation.
@@ -330,25 +318,26 @@ int syscall_mem_info (
 
 ## Clock and Timer
 
-### 13: timer_get_ms
+### 13: ms_get
 Returns the number of milliseconds since the system started.
 
 ```c
-uint32_t syscall_timer_get_ms (void);
+uint32_t syscall_ms_get (void);
 ```
 
 - *Returns*: Number of milliseconds
 
 ### 14: time_get
-Returns the current time in a `tm_t` structure.
+Returns the current time in a `tm` structure.
 
 ```c
 int syscall_time_get (
-    tm_t *tm
+    struct tm *ptr
 );
 ```
 
-- `tm`: Pointer to the `tm_t` structure
+- `ptr`: Pointer to the `tm_t` structure
+- *Returns*: `0` on success, `1` on error
 
 ## Console and Display
 
@@ -377,16 +366,7 @@ int syscall_kcnprint (
 - `color`: Color of the beginning of the string
 - *Returns*: Number of printed characters
 
-### 17: get_cursor
-Returns the current position of the kernel cursor on the screen.
-
-```c
-int syscall_get_cursor (void);
-```
-
-- *Returns*: Cursor position :)
-
-### 18: vesa_info
+### 17: vesa_info
 Get information about the VESA mode.
 
 ```c
@@ -415,68 +395,63 @@ The following defines are available to get the information:
 #define syscall_vesa_state()   syscall_vesa_info(4)
 ```
 
-## Serial I/O
+## AFFT I/O
 
-The following defines are available to use the serial ports:
-
-```c
-#define SERIAL_PORT_A 0x3F8
-#define SERIAL_PORT_B 0x2F8
-```
-
-### 19: serial_read
-Reads data from a serial port.
+### 18: afft_read
+Read data from an AFFT.
 
 ```c
-int syscall_serial_read(
-    int      port,
-    char    *buf,
+int syscall_afft_read (
+    int      id,
+    void    *buf,
+    uint32_t offset,
     uint32_t size
 );
 ```
 
-- `port`: Serial port address
+- `id`: AFFT ID
 - `buf`: Buffer to store the data
+- `offset`: Offset to start reading
 - `size`: Number of bytes to read
-- *Returns*: Number of bytes read
+- *Returns*: `0` on success, `1` on error
 
-### 20: serial_write
-Writes data to a serial port.
+### 19: afft_write
+Write data to an AFFT.
 
 ```c
-int syscall_serial_write(
-    int      port,
-    char    *buf,
+int syscall_afft_write (
+    int      id,
+    void    *buf,
+    uint32_t offset,
     uint32_t size
 );
 ```
 
-- `port`: Serial port address
+- `id`: AFFT ID
 - `buf`: Buffer to write
+- `offset`: Offset to start writing
 - `size`: Number of bytes to write
-- *Returns*: Number of bytes written
+- *Returns*: `0` on success, `1` on error
 
-## Keyboard and Mouse
-
-### 21: sc_to_char
-Use the kernel keymap to convert a scancode to a character.
-
-> [!NOTE]
-> the [profan_kb_get_char](lib_profan#profan_kb_get_char) function of the `profan.h`
-> header follows the current loaded keymap and is more user-friendly.
+### 20: afft_cmd
+Send a command to an AFFT.
 
 ```c
-char syscall_sc_to_char (
-    int scancode,
-    int shift
+int syscall_afft_cmd (
+    int id,
+    int cmd,
+    int arg
 );
 ```
 
-- `scancode`: Scancode to convert
-- `shift`: Shift state
-- *Returns*: Converted character
+- `id`: AFFT ID
+- `cmd`: Command to send
+- `arg`: Argument for the command
+- *Returns*: `0` on success, `1` on error
 
-### 22: sc_get
+## Keyboard
+
+### 21: sc_get
 Get the oldest scancode from the keyboard buffer.
 
 ```c
@@ -485,55 +460,9 @@ int syscall_sc_get (void);
 
 - *Returns*: Scancode
 
-### 23: mouse_call
-Get information about the mouse.
-
-```c
-int syscall_mouse_call (
-    int mode,
-    int arg
-);
-```
-
-| Mode | Description            |
-|------|------------------------|
-| `0`  | get x position         |
-| `1`  | get y position         |
-| `2`  | get button state       |
-| `3`  | set x position         |
-| `4`  | set y position         |
-| `5`  | reset mouse            |
-
-The following defines are available in the `profan/mouse.h` header to use the
-mouse call function:
-
-```c
-#define mouse_get_x() syscall_mouse_call(0, 0)
-#define mouse_get_y() syscall_mouse_call(1, 0)
-
-#define mouse_get_button(button) syscall_mouse_call(2, button)
-
-#define mouse_set_x(x) syscall_mouse_call(3, x)
-#define mouse_set_y(y) syscall_mouse_call(4, y)
-
-#define mouse_reset() syscall_mouse_call(5, 0)
-```
-
 ## System Management
 
-### 24: sys_set_reporter
-Map a function to the kernel reporter or reset it.
-
-```c
-int syscall_sys_set_reporter (
-    void *func
-);
-```
-
-- `func`: Function pointer (`NULL` to reset)
-- *Returns*: `0` on success, `1` on error
-
-### 25: sys_power
+### 22: sys_power
 Reboot or shutdown the system.
 
 ```c
@@ -550,16 +479,7 @@ int syscall_sys_power (
 | `0`  | reboot      |
 | `1`  | shutdown    |
 
-### 26: sys_kinfo
-Get information about the kernel version.
-
-```c
-char *syscall_sys_kinfo (void);
-```
-
-- *Returns*: Kernel version
-
-### 27: binary_exec
+### 23: elf_exec
 Execute a binary file with arguments and environment variables.
 The function will replace the current page directory with a new one
 and jump to the binary file (similar to the `execve` function).
@@ -569,7 +489,7 @@ and jump to the binary file (similar to the `execve` function).
 > a better way to run a program safely.
 
 ```c
-int syscall_binary_exec(
+int syscall_elf_exec(
     uint32_t sid,
     int      argc,
     char   **argv,
@@ -588,30 +508,13 @@ int syscall_binary_exec(
 profanOS processes management functions are a bit different from the standard
 POSIX functions, some of the POSIX functions are available in the libC too.
 
-### 28: process_auto_schedule
-Disable or enable the automatic process scheduling, if disabled, the kernel will not
-automatically switch to the next process.
-
-> [!NOTE]
-> If the scheduling is disabled twice, it should be enabled twice to work again.
-
-```c
-int syscall_process_auto_schedule (
-    int enable
-);
-```
-
-- `enable`: Enable or disable
-- *Returns*: `0` on success, `1` on error
-
-### 29: process_create
+### 24: process_create
 Create a new process with a function pointer.
 
 ```c
 int syscall_process_create (
     void     *func,
     int       copy_page,
-    char     *name,
     int       argc,
     uint32_t *argv
 );
@@ -619,7 +522,6 @@ int syscall_process_create (
 
 - `func`: Function pointer
 - `copy_page`: Copy the parent page directory
-- `name`: Name of the process
 - `argc`: Number of arguments
 - `argv`: Arguments (32bit numbers pushed on the stack)
 - *Returns*: Process ID
@@ -628,7 +530,7 @@ int syscall_process_create (
 > To push a struct on the stack, you should cut it into 32bit numbers
 > and increment the argument count.
 
-### 30: process_fork
+### 25: process_fork
 Fork the current process (exactly like the `fork` function)
 but don't wake up the child process.
 
@@ -638,7 +540,7 @@ int syscall_process_fork (void);
 
 - *Returns*: Process ID of the child process
 
-### 31: process_sleep
+### 26: process_sleep
 Put a process to sleep for a number of milliseconds. The process will not be
 scheduled until the time is over.
 
@@ -657,7 +559,7 @@ int syscall_process_sleep (
 > `UINT32_MAX` to sleep forever or any other value to sleep for a number of
 > milliseconds.
 
-### 32: process_wakeup
+### 27: process_wakeup
 Wakeup a sleeping process. The process will be scheduled again.
 The `handover` parameter is used to automatically wait for `pid`
 to finish before waking up the current process.
@@ -673,7 +575,7 @@ int syscall_process_wakeup (
 - `handover`: Handover the process
 - *Returns*: `0` on success, `1` on error
 
-### 33: process_wait
+### 28: process_wait
 Wait for a process to finish. The function will put the current process to
 sleep until the process with the given PID finishes.
 
@@ -694,7 +596,7 @@ int syscall_process_wait (
 > The `sys/wait.h` header is available to use wait functions
 > in a more POSIX way.
 
-### 34: process_kill
+### 29: process_kill
 Kill a process and free its memory.
 
 ```c
@@ -708,7 +610,7 @@ int syscall_process_kill (
 - `retcode`: Return code of the process
 - *Returns*: `1` on error (no return on success)
 
-### 35: process_pid
+### 30: process_pid
 Get the PID of the current process.
 
 ```c
@@ -717,7 +619,7 @@ uint32_t syscall_process_pid (void);
 
 - *Returns*: Process ID
 
-### 36: process_info
+### 31: process_info
 Get information about a process.
 
 ```c
@@ -732,28 +634,16 @@ uint32_t syscall_process_info (
 - `mode`: Information to get
 - `ptr`: Pointer to store the information
 
-| Mode  | Description          |
-|-------|----------------------|
-| `0`   | parent PID           |
-| `1`   | state                |
-| `2`   | sleep timeout        |
-| `3`   | run time             |
-| `4`   | name                 |
-| `5`   | stack pointer        |
-| `6`   | comm structure       |
-| `7`   | SET name (in ptr)    |
-
 The following defines are available to get the information:
 
 ```c
-#define PROC_INFO_PPID     0
-#define PROC_INFO_STATE    1
-#define PROC_INFO_SLEEP_TO 2
-#define PROC_INFO_RUN_TIME 3
-#define PROC_INFO_NAME     4
-#define PROC_INFO_STACK    5
-#define PROC_INFO_COMM     6
-#define PROC_INFO_SET_NAME 7
+#define PROC_INFO_PPID     0    // get parent PID
+#define PROC_INFO_STATE    1    // get state
+#define PROC_INFO_SLEEP_TO 2    // get sleep timeout
+#define PROC_INFO_RUN_TIME 3    // get run time
+#define PROC_INFO_NAME     4    // get name
+#define PROC_INFO_STACK    5    // get stack pointer
+#define PROC_INFO_SET_NAME 6    // set name (in ptr)
 ```
 
 | State | Description          |
@@ -765,7 +655,7 @@ The following defines are available to get the information:
 | `4`   | running              |
 | `5`   | idle (pid 1 only)    |
 
-### 37: process_list_all
+### 32: process_list_all
 List all the alive processes.
 
 ```c
@@ -781,11 +671,11 @@ int syscall_process_list_all (
 
 ## Kernel Modules
 
-### 38: pok_load
+### 33: mod_load
 Load a kernel module from a path
 
 ```c
-int syscall_pok_load (
+int syscall_mod_load (
     char    *path,
     uint32_t id
 );
@@ -804,11 +694,11 @@ int syscall_pok_load (
 | `-5` | failed to read functions        |
 | `-6` | init function exited with error |
 
-### 39: pok_unload
+### 34: mod_unload
 Unload a kernel module
 
 ```c
-int syscall_pok_unload (
+int syscall_mod_unload (
     uint32_t id
 );
 ```
@@ -818,7 +708,7 @@ int syscall_pok_unload (
 
 ## Virtual Memory
 
-### 40: scuba_generate
+### 35: scuba_generate
 Allocate and map virtual page(s) to physical memory.
 
 ```c
@@ -829,7 +719,7 @@ void *syscall_scuba_generate(void *virt, uint32_t count);
 - `count`: Number of following pages
 - *Returns*: physical address
 
-### 41: scuba_map
+### 36: scuba_map
 Map a virtual page to physical memory.
 
 ```c
@@ -841,7 +731,7 @@ int syscall_scuba_map(void *virt, void *phys, int child_copy);
 - `child_copy`: Copy the page in future children
 - *Returns*: `0` on success, `1` on error
 
-### 42: scuba_unmap
+### 37: scuba_unmap
 Unmap a virtual page.
 
 ```c
@@ -851,7 +741,7 @@ int syscall_scuba_unmap(void *virt);
 - `virt`: Virtual address
 - *Returns*: `0` on success, `1` on error
 
-### 43: scuba_phys
+### 38: scuba_phys
 Get the physical address of a virtual address.
 
 ```c
@@ -861,7 +751,7 @@ void *syscall_scuba_phys(void *virt);
 - `virt`: Virtual address
 - *Returns*: Physical address
 
-*Updated for generic kernel 1.2.1*
+*Updated for generic kernel 1.3.1b*
 
 ------------------------------------------------------------
 
