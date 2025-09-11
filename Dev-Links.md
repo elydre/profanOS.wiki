@@ -31,11 +31,6 @@
     [libm.h](https://github.com/elydre/libatron/blob/main/_headers/libm/libm.h),
     [math.h](https://github.com/elydre/libatron/blob/main/_headers/libm/math.h)
 
-**liboe** - Compilation of additional functions
--   [liboe.so](https://github.com/elydre/libatron/releases/download/latest/liboe.so),
-    [liboe.a](https://github.com/elydre/libatron/releases/download/latest/liboe.a)
--   [oeuf.h](https://github.com/asqel/oeuf/blob/main/oeuf.h)
-
 **libpm** - profanOS micro math library
 -   [libpm.so](https://github.com/elydre/libatron/releases/download/latest/libpm.so),
     [libpm.a](https://github.com/elydre/libatron/releases/download/latest/libpm.a)
