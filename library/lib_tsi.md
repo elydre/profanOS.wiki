@@ -45,11 +45,13 @@ by pressing `q` or `ESC`. The terminal will be restored to its previous state.
 ### ANSI support
 
 The library uses ANSI escape codes to color the interface. Only foreground colors
-are supported:
+are supported, see [Example](#example) section for illustration.
 
-- `\033[0m` - Reset text color
-- `\033[3*m` - Set text color (* is the color)
-- `\033[9*m` - Set text bright color (* is the color)
+| Code       | Description |
+|------------|-------------|
+| `\033[0m`  | Reset text color |
+| `\033[3*m` | Set text dark color (`*` is the color) |
+| `\033[9*m` | Set text bright color (`*` is the color) |
 
 ### Available flags
 
