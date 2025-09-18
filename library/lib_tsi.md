@@ -56,11 +56,11 @@ are supported:
 The functions described below require flags to specify their behavior. Flags can
 also be combined with `|` (bitwise OR).
 
-- `TSI_DEFAULT` - Default behavior (no flags), same as `0`.
-- `TSI_NON_PRINTABLE` - Force non-printable characters (ASCII < 32 or ASCII > 126)
-  to be displayed using the loaded font. By default, they are replaced with a `?`.
-- `TSI_NO_AUTO_WRAP` - Disable automatic line wrapping. By default, lines
-  that are too long are wrapped to the next line.
+| Flag                | Description |
+|---------------------|-------------|
+| `TSI_DEFAULT`       | Default behavior (no flags), same as `0` |
+| `TSI_NON_PRINTABLE` | Force non-printable characters to be displayed using the loaded font. By default, they are replaced with a `?` |
+| `TSI_NO_AUTO_WRAP`  | Disable automatic line wrapping. By default, lines that are too long are wrapped to the next line |
 
 ## Functions
 
