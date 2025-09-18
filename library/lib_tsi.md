@@ -37,10 +37,10 @@ tcc -o file file.c -lpf
 
 ### Controls
 
-After the function call, the terminal will be cleared and the interface will be
-displayed. The interface is scrollable and the user can navigate with the arrow
-keys or `P`/`M` (page up/page down) keys. The user can exit the interface by pressing
-`q` or `ESC`. The terminal will be restored to its previous state.
+After the function call, the terminal will be cleared and the interface will
+be displayed. The interface is scrollable and the user can navigate with the
+arrow keys or `P`/`M` (page up/page down) keys. The user can exit the interface
+by pressing `q` or `ESC`. The terminal will be restored to its previous state.
 
 ### ANSI support
 
@@ -50,6 +50,17 @@ are supported:
 - `\033[0m` - Reset text color
 - `\033[3*m` - Set text color (* is the color)
 - `\033[9*m` - Set text bright color (* is the color)
+
+### Available flags
+
+The functions described below require flags to specify their behavior. The
+default behavior can be obtained by passing `0`, flags can also be combined
+with `|` (bitwise OR).
+
+- `TSI_NON_PRINTABLE` - Force non-printable characters (ASCII < 32 or ASCII > 126)
+  to be displayed using the loaded font. By default, they are replaced with a `?`.
+- `TSI_NO_AUTO_WRAP` - Disable automatic line wrapping. By default, lines
+  that are too long are wrapped to the next line.
 
 ## Functions
 
@@ -62,12 +73,14 @@ the user exits the interface.
 ```c
 int tsi_start (
     const char *title,
-    const char *string
+    const char *string,
+    uint32_t flags
 );
 ```
 
-- `title`: The title of the interface.
-- `string`: The data to be displayed on the interface.
+- `title`: title of the interface.
+- `string`: data to be displayed on the interface.
+- `flags`: [behavior flags](#available-flags).
 - *Returns*: 0 on success, 1 on failure.
 
 ### tsi_start_array
@@ -80,30 +93,49 @@ truncated. Function only returns after the user exits the interface.
 ```c
 int tsi_start_array (
     const char *title,
-    const char **lines
+    const char **lines,
+    uint32_t flags
 );
 ```
 
 - `title`: The title of the interface.
 - `lines`: The lines of the interface.
+- `flags`: behavior flags.
 - *Returns*: 0 on success, 1 on failure.
 
 ## Example
+Rendering a simple interface with some lines and color codes:
 
+![Example output](https://elydre.github.io/img/profan/screen/libtsi.png)
+
+*source code:*
 ```c
-// @LINK SHARED: libtsi
+// @LINK: libpf
 
 #include <profan/libtsi.h>
 #include <stdio.h>
 
-int main (int argc, char **argv) {
-    if (argc != 2) {
-        fprintf(stderr, "Usage: %s <string>\n", argv[0]);
-        return 1;
-    }
+int main (void) {
+    const char *list[] = {
+        "The quick brown fox jumps over the lazy dog.",
+        "",
+        "COLOR DEMO :",
+        " \e[30mgray    (30)    \e[90mgray    (90)\e[0m",
+        " \e[31mred     (31)    \e[91mred     (91)\e[0m",
+        " \e[32mgreen   (32)    \e[92mgreen   (92)\e[0m",
+        " \e[33myellow  (33)    \e[93myellow  (93)\e[0m",
+        " \e[34mblue    (34)    \e[94mblue    (94)\e[0m",
+        " \e[35mpurple  (35)    \e[95mpurple  (95)\e[0m",
+        " \e[36mcyan    (36)    \e[96mcyan    (96)\e[0m",
+        " \e[37mwhite   (37)    \e[97mwhite   (97)\e[0m",
+        "",
+        "NON PRINTABLE (default): \015",
+        NULL
+    };
 
-    tsi_start("Example", argv[1]);
+    tsi_start_array("Example", list, 0);
 
     return 0;
 }
 ```
+
