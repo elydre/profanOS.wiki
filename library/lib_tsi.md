@@ -13,6 +13,7 @@ create a simple interface in the terminal.
 - [The interface](#the-interface)
   - [Controls](#controls)
   - [ANSI support](#ansi-support)
+  - [Available flags](#available-flags)
 - [Functions](#functions)
   - [tsi_start](#tsi_start)
   - [tsi_start_array](#tsi_start_array)
