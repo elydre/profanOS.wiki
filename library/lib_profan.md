@@ -14,21 +14,16 @@ used to write userland programs.
 - [serial_debug](#serial_debug)
 - [profan_fn_name](#profan_fn_name)
 - [profan_print_trace](#profan_print_trace)
-
 - [profan_nimpl](#profan_nimpl)
 - [profan_libc_version](#profan_libc_version)
-
 - [profan_path_join](#profan_path_join)
 - [profan_path_sep](#profan_path_sep)
 - [profan_path_path](#profan_path_path)
 - [profan_path_resolve](#profan_path_resolve)
 - [profan_path_simplify](#profan_path_simplify)
-
 - [profan_wd_sid](#profan_wd_sid)
 - [profan_wd_path](#profan_wd_path)
-
 - [profan_kalloc](#profan_kalloc)
-
 - [profan_kb_load_map](#profan_kb_load_map)
 - [profan_kb_get_char](#profan_kb_get_char)
 - [profan_input_keyboard](#profan_input_keyboard)
@@ -78,6 +73,8 @@ void profan_print_trace (
 );
 ```
 
+----
+
 ## profan_nimpl
 Print a message to stderr that the function is not implemented
 and abort the program (the abort can be disabled in config file).
@@ -106,6 +103,8 @@ char *profan_libc_version (void);
 ```
 
 - *Returns*: The version of the libc.
+
+----
 
 ## profan_path_join
 Assemble a path from two parts, adding a '/' between them
@@ -191,6 +190,8 @@ int profan_path_simplify (
 - `path`: The path to simplify (will be modified).
 - *Returns*: 0 on success, -1 on failure.
 
+----
+
 ## profan_wd_sid
 Get the sector id of the current working directory of the
 process.
@@ -210,6 +211,8 @@ const char *profan_wd_path (void);
 ```
 
 - *Returns*: The path of the working directory.
+
+----
 
 ## profan_kalloc
 Use the kernel allocator to allocate or free memory. The
@@ -239,6 +242,8 @@ void profan_kfree (
     void *mem
 );
 ```
+
+----
 
 ## profan_kb_load_map
 Load a keyboard map from the a keymap file. The file should
@@ -288,6 +293,8 @@ char *profan_input_keyboard (
 - `size`: A pointer to the size of the buffer.
 - `term_path`: The path to the terminal.
 - *Returns*: The input buffer **(must be freed)**.
+
+----
 
 ## run_ifexist
 Run a program if it exists. The program will be run in a new
