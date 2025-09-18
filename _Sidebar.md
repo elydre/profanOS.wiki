@@ -1,9 +1,5 @@
 [[profanOS Wiki|Home]]
 
-* Getting Started
-  * *Compiling profanOS*
-  * *Running profanOS*
-
 * User Guide
   * [[Olivine|Olivine]]
 
@@ -15,5 +11,4 @@
 * Library Documentation
   * [[profan|lib_profan]]
   * [[panda|lib_panda]]
-  * [[Filesys|lib_filesys]]
   * [[libtsi|lib_tsi]]

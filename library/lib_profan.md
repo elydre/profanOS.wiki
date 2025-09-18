@@ -15,7 +15,6 @@ used to write userland programs.
 - [profan_fn_name](#profan_fn_name)
 - [profan_print_trace](#profan_print_trace)
 
-- [profan_input](#profan_input)
 - [profan_nimpl](#profan_nimpl)
 - [profan_libc_version](#profan_libc_version)
 
@@ -23,14 +22,16 @@ used to write userland programs.
 - [profan_path_sep](#profan_path_sep)
 - [profan_path_path](#profan_path_path)
 - [profan_path_resolve](#profan_path_resolve)
+- [profan_path_simplify](#profan_path_simplify)
+
+- [profan_wd_sid](#profan_wd_sid)
+- [profan_wd_path](#profan_wd_path)
 
 - [profan_kalloc](#profan_kalloc)
 
-- [userspace_reporter](#userspace_reporter)
 - [profan_kb_load_map](#profan_kb_load_map)
 - [profan_kb_get_char](#profan_kb_get_char)
-  - [profan_input_keyboard](#profan_input_keyboard)
-  - [profan_input_serial](#profan_input_serial)
+- [profan_input_keyboard](#profan_input_keyboard)
 - [run_ifexist](#run_ifexist)
 
 ## serial_debug
@@ -75,21 +76,6 @@ void profan_print_trace (
 );
 ```
 
-## profan_input
-Call [profan_input_keyboard](#profan_input_keyboard) if the terminal
-is not a serial port, otherwise call [profan_input_serial](#profan_input_serial).
-Returns the input buffer and edits the size pointer to the size of the
-buffer. The buffer must be freed after usage. Returns NULL on failure.
-
-```c
-char *profan_input (
-    int *size
-);
-```
-
-- `size`: A pointer to the size of the buffer.
-- *Returns*: The input buffer **(must be freed)**.
-
 ## profan_nimpl
 Print a message to stderr that the function is not implemented
 and abort the program (the abort can be disabled in config file).
@@ -114,9 +100,7 @@ Return the version of the libc as a string. The returned string
 should **not** be freed.
 
 ```c
-char *profan_libc_version (
-    void
-);
+char *profan_libc_version (void);
 ```
 
 - *Returns*: The version of the libc.
@@ -192,6 +176,39 @@ uint32_t profan_path_resolve (
 - `path`: The path to resolve.
 - *Returns*: The sector id of the path.
 
+## profan_path_simplify
+Simplify a absolute path by removing `.` and `..` components. The
+input path will be modified.
+
+```c
+int profan_path_simplify (
+    char *path
+);
+```
+
+- `path`: The path to simplify (will be modified).
+- *Returns*: 0 on success, -1 on failure.
+
+## profan_wd_sid
+Get the sector id of the current working directory of the
+process.
+
+```c
+uint32_t profan_wd_sid (void);
+```
+
+- *Returns*: The sector id of the working directory.
+
+## profan_wd_path
+Get the path of the current working directory of the
+process. The returned string should **not** be freed.
+
+```c
+const char *profan_wd_path (void);
+```
+
+- *Returns*: The path of the working directory.
+
 ## profan_kalloc
 Use the kernel allocator to allocate or free memory. The
 `as_kernel` flag is used to determine if the memory should
@@ -220,20 +237,6 @@ void profan_kfree (
     void *mem
 );
 ```
-
-## userspace_reporter
-Report a message to the user. This function is used by the
-kernel to report errors to the user.
-
-```c
-int userspace_reporter (
-    char *message
-);
-```
-
-- `message`: The message to report.
-- *Returns*: 0 on success, 1 on failure.
-
 
 ## profan_kb_load_map
 Load a keyboard map from the a keymap file. The file should
@@ -265,8 +268,7 @@ char profan_kb_get_char (
 - `shift`: The shift state of the keyboard.
 - *Returns*: The corresponding character.
 
-
-#### profan_input_keyboard
+## profan_input_keyboard
 Wait for a key to be pressed, resolve it to a character
 using the current keymap, display it on the given terminal
 and append it to the output buffer. Returns a pointer to the
@@ -285,24 +287,6 @@ char *profan_input_keyboard (
 - `term_path`: The path to the terminal.
 - *Returns*: The input buffer **(must be freed)**.
 
-#### profan_input_serial
-Wait for a character to be received on the given serial port,
-display it on the given serial port and append it to the output
-buffer. Returns a pointer to the output buffer and edits the
-size pointer to the size of the buffer after '\n' is received.
-The buffer must be freed after usage. Returns NULL on failure.
-
-```c
-char *profan_input_serial (
-    int *size,
-    int  serial_port
-);
-```
-
-- `size`: A pointer to the size of the buffer.
-- `serial_port`: The serial port to read from.
-- *Returns*: The input buffer **(must be freed)**.
-
 ## run_ifexist
 Run a program if it exists. The program will be run in a new
 process. If pid_ptr is not NULL, it will be set to the pid of
@@ -311,18 +295,18 @@ process on success (0 if the process was not finished).
 
 ```c
 typedef struct {
-    char   *path;
-    char   *wd;
+    char *path;
+    char *wd;
 
-    int     argc;
-    char  **argv;
-    char  **envp;
+    int argc;
+    char **argv;
+    char **envp;
 
     uint8_t sleep_mode;
 } runtime_args_t;
 
 int run_ifexist_full (
-    runtime_args_t args,
+    runtime_args_t *args,
     int *pid_ptr
 );
 ```
@@ -354,17 +338,8 @@ Supported magical numbers:
 | ------------------ | -------- | --------------------------- |
 | `0x7F 'E' 'L' 'F'` | ELF file | The program is an ELF file. |
 | `'#' '!' '/'`      | Shebang  | standard shebang            |
+| `'>' '!' '/'`      | Fastbang | profanOS fastbang           |
 
 If the file format is not recognized, `DEFRUN` environment variable
 will be used to run the program. If `DEFRUN` is not set, the program
 will be run in the current process.
-
-This macro can be used instead of the full function to run a
-program in the background and wait for it to finish.
-
-```c
-#define run_ifexist(path, argc, argv)             \
-        run_ifexist_full((runtime_args_t)         \
-            {path, NULL, argc, argv, environ, 1}, \
-        NULL)
-```
