@@ -34,6 +34,8 @@ used to write userland programs.
 - [profan_input_keyboard](#profan_input_keyboard)
 - [run_ifexist](#run_ifexist)
 
+----
+
 ## serial_debug
 Exactly like printf, but sends the output to the serial portA.
 
