@@ -29,9 +29,10 @@ used to write userland programs.
 - [profan_input_keyboard](#profan_input_keyboard)
 - [run_ifexist](#run_ifexist)
 
-----
 
-## serial_debug
+## Functions
+
+### serial_debug
 Exactly like printf, but sends the output to the serial portA.
 
 ```c
@@ -45,7 +46,7 @@ int serial_debug (
 - `...`: The arguments to the format string.
 - *Returns*: The number of characters printed.
 
-## profan_fn_name
+### profan_fn_name
 Return the name of a function from a pointer to it. The
 pointer does not have to be the start of the function.
 If `libname` is not NULL, it will be set to the name of
@@ -63,7 +64,7 @@ char *profan_fn_name (
 - `libname`: A pointer to a `char *`
 - *Returns*: The name of the function.
 
-## profan_print_trace
+### profan_print_trace
 Print a backtrace with the names of the functions and the
 libraries in stderr. The stack trace is limited to 5 lines.
 
@@ -75,7 +76,7 @@ void profan_print_trace (
 
 ----
 
-## profan_nimpl
+### profan_nimpl
 Print a message to stderr that the function is not implemented
 and abort the program (the abort can be disabled in config file).
 
@@ -94,7 +95,7 @@ current function.
 #define PROFAN_FNI profan_nimpl(__FUNCTION__)
 ```
 
-## profan_libc_version
+### profan_libc_version
 Return the version of the libc as a string. The returned string
 should **not** be freed.
 
@@ -106,7 +107,7 @@ char *profan_libc_version (void);
 
 ----
 
-## profan_path_join
+### profan_path_join
 Assemble a path from two parts, adding a '/' between them
 if necessary. The result is a newly allocated string that
 must be freed. If `new` is an absolute path, `old` is ignored.
@@ -122,7 +123,7 @@ char *profan_path_join (
 - `new`: The second part of the path.
 - *Returns*: The assembled path **(must be freed)**.
 
-## profan_path_sep
+### profan_path_sep
 Separate a full path into a parent path and a content path.
 The parent is the path to the directory containing the content,
 and the content is the base name of the file or directory.
@@ -142,7 +143,7 @@ void profan_path_sep (
 - `parent`: A `char *` pointer to store the parent path.
 - `cnt`: A `char *` pointer to store the content path.
 
-## profan_path_path
+### profan_path_path
 Resolve a executable name to a full path from the PATH
 environment variable. The function will return NULL if the
 executable is not found. If `allow_path` is set to 1, the
@@ -164,7 +165,7 @@ char *profan_path_path (
 > resolved to `/bin/cmd/ls.elf` or `/bin/cmd/ls.sh` if the
 > file exists.
 
-## profan_path_resolve
+### profan_path_resolve
 Resolve a path (absolute or relative) to a sector id. The
 function will a SID_NULL if the path is invalid or not found.
 
@@ -177,7 +178,7 @@ uint32_t profan_path_resolve (
 - `path`: The path to resolve.
 - *Returns*: The sector id of the path.
 
-## profan_path_simplify
+### profan_path_simplify
 Simplify a absolute path by removing `.` and `..` components. The
 input path will be modified.
 
@@ -192,7 +193,7 @@ int profan_path_simplify (
 
 ----
 
-## profan_wd_sid
+### profan_wd_sid
 Get the sector id of the current working directory of the
 process.
 
@@ -202,7 +203,7 @@ uint32_t profan_wd_sid (void);
 
 - *Returns*: The sector id of the working directory.
 
-## profan_wd_path
+### profan_wd_path
 Get the path of the current working directory of the
 process. The returned string should **not** be freed.
 
@@ -214,7 +215,7 @@ const char *profan_wd_path (void);
 
 ----
 
-## profan_kalloc
+### profan_kalloc
 Use the kernel allocator to allocate or free memory. The
 `as_kernel` flag is used to determine if the memory should
 be free when the process exits. Check the unix man page for
@@ -245,7 +246,7 @@ void profan_kfree (
 
 ----
 
-## profan_kb_load_map
+### profan_kb_load_map
 Load a keyboard map from the a keymap file. The file should
 start with #KEYMAP and then have a list characters corresponding
 to the scancodes.
@@ -259,7 +260,7 @@ int profan_kb_load_map (
 - `path`: The path to the keymap file.
 - *Returns*: 0 on success, 1 on failure.
 
-## profan_kb_get_char
+### profan_kb_get_char
 Get the character corresponding to a scancode and shift state from
 the current loaded keymap. If the scancode is not found, it will
 return 0.
@@ -275,7 +276,7 @@ char profan_kb_get_char (
 - `shift`: The shift state of the keyboard.
 - *Returns*: The corresponding character.
 
-## profan_input_keyboard
+### profan_input_keyboard
 Wait for a key to be pressed, resolve it to a character
 using the current keymap, display it on the given terminal
 and append it to the output buffer. Returns a pointer to the
@@ -296,7 +297,7 @@ char *profan_input_keyboard (
 
 ----
 
-## run_ifexist
+### run_ifexist
 Run a program if it exists. The program will be run in a new
 process. If pid_ptr is not NULL, it will be set to the pid of
 the new process. Returns -1 on failure and the exit code of the
