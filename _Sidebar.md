@@ -1,14 +1,14 @@
-== [[profanOS Wiki|Home]] ==
+# [[profanOS Wiki|Home]]
 
-=== User Guide ===
+# User Guide
 * [[Olivine|Olivine]]
 
-=== Development Guide ===
+# Development Guide
 * [[My First Program|First-Program]]
 * [[Useful Links|Dev-Links]]
 * [[System Calls|syscall]]
 
-=== Library Documentation ===
+# Library Documentation
 * [[profan|lib_profan]]
 * [[panda|lib_panda]]
 * [[libtsi|lib_tsi]]
