@@ -31,14 +31,6 @@ Without any arguments, Olivine will start in interactive mode.
 
 # Main Features
 
-## Quoting
-
-Olivine supports quoting using single quotes `'`. Inside quotes, the string
-can contain spaces and will not be split into multiple arguments.
-
-> **Note:** Even words are quoted, variables and subfunctions will still
-> be substituted
-
 ## Indentation and Line Breaks
 
 Indentation will be ignored by Olivine. Each line of code must be separated
@@ -137,6 +129,23 @@ as classic function calls. Like variables, subfunctions also work in strings.
 ```
 echo !(subfunction arg1 arg2)
 ```
+
+## Quoting
+
+Olivine supports quoting using single quotes `'`. Inside quotes, the string
+can contain spaces and will not be split into multiple arguments.
+
+Multiple line strings can be created using doc-strings with triple quotes `'''`.
+Variable substitution and whitespace preservation differ between classic strings
+and docstrings, here is a table summarizing the differences:
+
+| Feature                 | Outside Quotes | `'` - Classic Strings | `'''` - Doc-Strings |
+|-------------------------|----------------|-----------------------|---------------------|
+| Breaks on new lines     | Yes            | Yes                   | No                  |
+| Character Escaping      | Yes (`\`)      | Yes (`\`)             | No                  |
+| Variable / Subfunctions | Yes            | Yes                   | No                  |
+| Wildcards / Comments    | Yes            | No                    | No                  |
+| Whitespace Preservation | No             | Yes                   | No                  |
 
 ## Pseudos
 
@@ -356,18 +365,18 @@ IF !(eval 1 = 1)
 END
 ```
 
-The `ELSE` keyword can be used after the `IF .. END` block and will be executed
+The `ELSE` keyword can be used after the `IF` block and will be executed
 if the condition is false.
 
 ```
 IF !(eval 1 = 2)
     echo 1 is equal to 2
-END; ELSE
+ELSE
     echo 1 is not equal to 2
 END
 ```
 
-> **Note:** The `ELSE` keyword does not have to follow the END of the
+> **Note:** The `ELSE` keyword does not have to follow the
 > condition but can be separated by code 🫠
 
 ## For Loops
@@ -554,7 +563,6 @@ internal_function_t internal_functions[] = {
 | `export` | `name var`      | Sets the env variable `name` to `var`       |
 | `fsize`  | `file`          | Returns the size or `null` if not found     |
 | `global` | `name var`      | Sets the variable `name` to `var` globally  |
-| `inter`  | `str`           | Returns the string with special characters  |
 | `print`  | `...`           | Prints the arguments withouth separators    |
 | `pseudo` | `name val`      | Creates a pseudo                            |
 | `range`  | `[start] end`   | Returns a list of numbers                   |
