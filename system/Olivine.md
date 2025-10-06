@@ -1,6 +1,6 @@
 # Quick Presentation
 
-[Olivine](https://github.com/elydre/profanOS/blob/main/zapps/h/olivine.c)
+[Olivine](https://github.com/elydre/profanOS/blob/main/zapps/f/olivine.c)
 is a command line programming language inspired by bash and developed for profanOS.
 
 Although Olivine is developed for the profan environment, it can be used on a
@@ -16,16 +16,20 @@ variable !user. And the process is the same for function calls and pseudos.
 olivine [options] [file] [arg1 arg2 ...]
 ```
 
-### Options
+## Options
 
+### Shell Options
 - `-c` execute argument as code line
+- `-i` start shell after executing file
+- `-h` show this help message
+- `-p` print file with syntax highlighting
+- `-v` display olivine version information
+
+### Execution Options
 - `-d` show debug during execution
-- `-i` start a shell after executing
-- `-h` show this help message and exit
+- `-e` ignore errors and continue execution
+- `-m` minimal emulation (disable unix features)
 - `-n` don't execute the init program
-- `-p` show file with syntax highlighting
-- `-s` stop at the first error
-- `-v` display program's version number
 
 Without any arguments, Olivine will start in interactive mode.
 
@@ -565,6 +569,7 @@ internal_function_t internal_functions[] = {
 | `global` | `name var`      | Sets the variable `name` to `var` globally  |
 | `print`  | `...`           | Prints the arguments withouth separators    |
 | `pseudo` | `name val`      | Creates a pseudo                            |
+| `raise`  | `[name] [msg]`  | Raises an error with a message              |
 | `range`  | `[start] end`   | Returns a list of numbers                   |
 | `rep`    | `str ic [oc]`   | Replaces characters in a string             |
 | `set`    | `name var`      | Sets the variable `name` to `var`           |
@@ -587,7 +592,7 @@ internal_function_t internal_functions[] = {
 # Cross Platform Build
 
 The Olivine source code is available on the
-[profanOS repository](https://github.com/elydre/profanOS/blob/main/zapps/h/olivine.c).
+[profanOS repository](https://github.com/elydre/profanOS/blob/main/zapps/f/olivine.c).
 
 At the top of the file we find defined to facilitate the build on different
 platforms.
@@ -611,7 +616,7 @@ platforms.
 sudo apt-get install libreadline-dev
 
 # Download the olivine source code
-wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/h/olivine.c
+wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/f/olivine.c
 
 # `olvUnix` enables readline without editing the source code
 gcc -DolvUnix -O3 -o olivine olivine.c
@@ -635,7 +640,7 @@ makes olivine easy to compile even on non-unix/minimalist systems.
 
 ```sh
 # Download the olivine source code
-wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/h/olivine.c
+wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/f/olivine.c
 
 # Edit the olivine.c file and set BUILD_TARGET to 1
 # vim olivine.c / nano olivine.c / code olivine.c
@@ -644,4 +649,4 @@ wget https://raw.githubusercontent.com/elydre/profanOS/main/zapps/h/olivine.c
 gcc olivine.c -o olivine
 ```
 
-*Updated for Olivine 1.7 rev 0*
+*Updated for Olivine 1.9.1*
