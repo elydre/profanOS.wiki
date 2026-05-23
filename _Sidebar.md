@@ -3,7 +3,7 @@
 
 ## Development Guide
 * [[first program|first-program]]
-* [[system calls|syscall]]
+* [[system calls|syscalls]]
 
 ## Library Documentation
 * [[profan|lib_profan]]
