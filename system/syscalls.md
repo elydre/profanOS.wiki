@@ -756,4 +756,5 @@ void *syscall_scuba_phys(void *virt);
 ------------------------------------------------------------
 
 ![allocator](https://elydre.github.io/img/profan/meme/allocator.png)
+
 *the allocator doesn't work* by [@asqel](https://github.com/asqel) - April 2024
