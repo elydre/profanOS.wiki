@@ -205,6 +205,8 @@ menu such as python, perl or lua 😊
 * [Olivine](olivine)
 * [Home Page](Home)
 
+------------------------------------------------------------
+
 ![stages](https://elydre.github.io/img/profan/meme/stages.jgp)
 
 *profanOS development stages* by [@pf4](https://github.com/elydre) - September 2023
