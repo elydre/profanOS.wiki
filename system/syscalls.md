@@ -755,5 +755,5 @@ void *syscall_scuba_phys(void *virt);
 
 ------------------------------------------------------------
 
-![Halloween](https://elydre.github.io/img/profan/logo_octobre.png)
-*Happy Halloween profanOS!* by [@louisraverdy](https://github.com/louisraverdy).
+![allocator](https://elydre.github.io/img/profan/meme/allocator.png)
+*the allocator doesn't work* by [@asqel](https://github.com/asqel) - April 2024

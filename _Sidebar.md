@@ -1,10 +1,9 @@
 ## User Guide
-* [[Olivine|Olivine]]
+* [[Olivine|olivine]]
 
 ## Development Guide
-* [[My First Program|First-Program]]
-* [[Useful Links|Dev-Links]]
-* [[System Calls|syscall]]
+* [[first program|first-program]]
+* [[system calls|syscall]]
 
 ## Library Documentation
 * [[profan|lib_profan]]

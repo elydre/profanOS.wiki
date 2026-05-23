@@ -261,3 +261,6 @@ void panda_screen_free (
 ```
 
 - `backup`: Pointer to the backup
+
+![Halloween](https://elydre.github.io/img/profan/meme/halloween.png)
+*Happy Halloween profanOS!* by [@louisraverdy](https://github.com/louisraverdy) - October 2024
