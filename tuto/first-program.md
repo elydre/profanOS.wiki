@@ -207,6 +207,6 @@ menu such as python, perl or lua 😊
 
 ------------------------------------------------------------
 
-<img src="https://elydre.github.io/img/profan/meme/stages.jpg" alt="stages" height="200">
+<img src="https://elydre.github.io/img/profan/meme/stages.jpg" alt="stages" height="800">
 
 *profanOS development stages* by [@pf4](https://github.com/elydre) - September 2023
